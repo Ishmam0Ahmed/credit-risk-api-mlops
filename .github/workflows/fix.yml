@@ -1,0 +1,28 @@
+name: fix
+on:
+  push:
+    paths: [".github/workflows/fix.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore tests/data from the uploaded zip and fix the ignore rule
+        run: |
+          set -e
+          git show dbd3c2b:credit-risk-api-mlops.zip > /tmp/z.zip
+          unzip -q /tmp/z.zip -d /tmp/u
+          sed -i 's#^data/$#/data/#' .gitignore
+          mkdir -p tests/data
+          cp /tmp/u/credit-risk-api-mlops/tests/data/* tests/data/
+          ls -la tests/data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitignore tests/data
+          git commit -m "Track tests/data: ignore only the top-level data/ folder"
+          git push

@@ -1,0 +1,445 @@
+{
+  "version": "v1",
+  "name": "contract-model",
+  "metrics": {
+    "auc": 0.7697,
+    "gini": 0.5395,
+    "ks": 0.4039,
+    "pr_auc": 0.2554,
+    "brier": 0.06722,
+    "log_loss": 0.24286,
+    "ece": 0.00253
+  },
+  "n_trees": 526,
+  "calibration": [
+    {
+      "bin": 1,
+      "n": 4613,
+      "mean_pd": 0.01254,
+      "default_rate": 0.00997
+    },
+    {
+      "bin": 2,
+      "n": 4613,
+      "mean_pd": 0.02028,
+      "default_rate": 0.01843
+    },
+    {
+      "bin": 3,
+      "n": 4613,
+      "mean_pd": 0.02725,
+      "default_rate": 0.0258
+    },
+    {
+      "bin": 4,
+      "n": 4613,
+      "mean_pd": 0.0352,
+      "default_rate": 0.03599
+    },
+    {
+      "bin": 5,
+      "n": 4613,
+      "mean_pd": 0.04503,
+      "default_rate": 0.04184
+    },
+    {
+      "bin": 6,
+      "n": 4613,
+      "mean_pd": 0.05775,
+      "default_rate": 0.06048
+    },
+    {
+      "bin": 7,
+      "n": 4613,
+      "mean_pd": 0.07565,
+      "default_rate": 0.07457
+    },
+    {
+      "bin": 8,
+      "n": 4612,
+      "mean_pd": 0.10261,
+      "default_rate": 0.10451
+    },
+    {
+      "bin": 9,
+      "n": 4612,
+      "mean_pd": 0.14875,
+      "default_rate": 0.15655
+    },
+    {
+      "bin": 10,
+      "n": 4612,
+      "mean_pd": 0.28125,
+      "default_rate": 0.27927
+    }
+  ],
+  "deciles": [
+    {
+      "decile": 1,
+      "n": 4613,
+      "min_pd": 0.18509,
+      "max_pd": 0.71286,
+      "default_rate": 0.27921,
+      "cum_capture": 0.3459
+    },
+    {
+      "decile": 2,
+      "n": 4613,
+      "min_pd": 0.12053,
+      "max_pd": 0.18506,
+      "default_rate": 0.15673,
+      "cum_capture": 0.54
+    },
+    {
+      "decile": 3,
+      "n": 4613,
+      "min_pd": 0.08717,
+      "max_pd": 0.12053,
+      "default_rate": 0.10427,
+      "cum_capture": 0.6692
+    },
+    {
+      "decile": 4,
+      "n": 4613,
+      "min_pd": 0.0658,
+      "max_pd": 0.08716,
+      "default_rate": 0.07457,
+      "cum_capture": 0.7615
+    },
+    {
+      "decile": 5,
+      "n": 4613,
+      "min_pd": 0.05074,
+      "max_pd": 0.0658,
+      "default_rate": 0.06091,
+      "cum_capture": 0.837
+    },
+    {
+      "decile": 6,
+      "n": 4613,
+      "min_pd": 0.03976,
+      "max_pd": 0.05073,
+      "default_rate": 0.0414,
+      "cum_capture": 0.8883
+    },
+    {
+      "decile": 7,
+      "n": 4613,
+      "min_pd": 0.03094,
+      "max_pd": 0.03976,
+      "default_rate": 0.03599,
+      "cum_capture": 0.9329
+    },
+    {
+      "decile": 8,
+      "n": 4613,
+      "min_pd": 0.02376,
+      "max_pd": 0.03094,
+      "default_rate": 0.0258,
+      "cum_capture": 0.9648
+    },
+    {
+      "decile": 9,
+      "n": 4613,
+      "min_pd": 0.0168,
+      "max_pd": 0.02376,
+      "default_rate": 0.01843,
+      "cum_capture": 0.9876
+    },
+    {
+      "decile": 10,
+      "n": 4610,
+      "min_pd": 0.00271,
+      "max_pd": 0.0168,
+      "default_rate": 0.00998,
+      "cum_capture": 1.0
+    }
+  ],
+  "policy": {
+    "margin": 0.12,
+    "lgd": 0.6,
+    "refer_pd": 0.1,
+    "decline_pd": 0.166667,
+    "base_score": 600,
+    "base_odds": 50,
+    "pdo": 20,
+    "factor": 28.85390081777927,
+    "offset": 487.1228762045055
+  },
+  "policy_outcomes": {
+    "bands": [
+      {
+        "decision": "approve",
+        "share": 0.7437,
+        "default_rate": 0.0413
+      },
+      {
+        "decision": "refer",
+        "share": 0.1344,
+        "default_rate": 0.1333
+      },
+      {
+        "decision": "decline",
+        "share": 0.1219,
+        "default_rate": 0.2632
+      }
+    ],
+    "base_default_rate": 0.0807,
+    "default_rate_if_not_declined": 0.0554,
+    "share_of_defaults_declined": 0.3974,
+    "profit_approve_all": 1839586860.0,
+    "profit_policy": 2039505307.0
+  },
+  "fairness": {
+    "groups": [
+      {
+        "group": "women",
+        "n": 30429,
+        "default_rate": 0.0696,
+        "mean_pd": 0.073,
+        "auc": 0.765,
+        "approval_rate": 0.9023,
+        "default_rate_if_approved": 0.0504,
+        "defaulters_declined": 0.347,
+        "good_payers_declined": 0.079
+      },
+      {
+        "group": "men",
+        "n": 15698,
+        "default_rate": 0.1023,
+        "mean_pd": 0.0954,
+        "auc": 0.7663,
+        "approval_rate": 0.8311,
+        "default_rate_if_approved": 0.066,
+        "defaulters_declined": 0.4639,
+        "good_payers_declined": 0.1353
+      }
+    ],
+    "approval_ratio": 0.9211,
+    "auc_gap": 0.0013,
+    "calibration_gap": 0.0069
+  },
+  "latency": {
+    "n_requests": 600,
+    "p50_ms": 4.04,
+    "p95_ms": 4.73,
+    "p99_ms": 5.62,
+    "explain_mean_ms": 7.0,
+    "batch_1000_ms": 46.3,
+    "batch_rows_per_second": 21584,
+    "histogram_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      262,
+      269,
+      53,
+      9,
+      4,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "where": "in-process TestClient, x86_64, 1 worker"
+  },
+  "parity_max_abs_diff": 0.0,
+  "train_serve_skew": 1.1102230246251565e-16,
+  "gate": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "hold-out AUC",
+        "value": 0.7697,
+        "threshold": 0.75,
+        "passed": true,
+        "rule": "AUC on the untouched 15% hold-out must reach the floor"
+      },
+      {
+        "check": "calibration (ECE)",
+        "value": 0.00253,
+        "threshold": 0.01,
+        "passed": true,
+        "rule": "predicted PDs must match observed default rates; decisions use PD cut-offs"
+      },
+      {
+        "check": "gender AUC gap",
+        "value": 0.0013,
+        "threshold": 0.03,
+        "passed": true,
+        "rule": "the model must rank risk about equally well for women and men"
+      },
+      {
+        "check": "approval-rate ratio",
+        "value": 0.9211,
+        "threshold": 0.8,
+        "passed": true,
+        "rule": "four-fifths rule: lower approval rate / higher approval rate"
+      },
+      {
+        "check": "export parity",
+        "value": 1.1102230246251565e-16,
+        "threshold": 1e-09,
+        "passed": true,
+        "rule": "the JSON export must reproduce the booster's raw scores (max abs difference)"
+      },
+      {
+        "check": "p95 latency (ms)",
+        "value": 4.73,
+        "threshold": 50.0,
+        "passed": true,
+        "rule": "single /v1/score request through validation, features, model and policy"
+      }
+    ],
+    "version": "v1",
+    "compared_with": null
+  },
+  "importance_gain": {
+    "ext_weighted": 96701.0,
+    "ext_mean": 39058.0,
+    "credit_term": 27806.3,
+    "goods_to_credit": 12334.8,
+    "occupation": 11962.6,
+    "ext_min": 11561.3,
+    "ext_source_3": 11484.5,
+    "age_years": 10989.7,
+    "ext_source_1": 9808.5,
+    "years_employed": 9353.8,
+    "employed_share_of_life": 7662.1,
+    "annuity": 7509.2,
+    "goods_price": 6914.5,
+    "years_since_id_change": 6786.6,
+    "ext_source_2": 6461.5,
+    "years_since_registration_change": 6036.7,
+    "days_since_phone_change": 5978.6,
+    "car_age_years": 5177.7,
+    "annuity_to_income": 5118.5,
+    "credit_amount": 4583.2,
+    "bureau_enquiries_last_year": 4515.5,
+    "education": 4230.0,
+    "credit_to_income": 4086.8,
+    "region_population_relative": 3737.9,
+    "income_per_person": 3340.7,
+    "income_total": 2849.3,
+    "region_rating": 2131.9,
+    "ext_missing": 2130.9,
+    "family_status": 1459.9,
+    "contract_type": 1199.1,
+    "income_type": 923.3,
+    "housing_type": 761.6,
+    "family_members": 457.9,
+    "owns_realty": 282.7,
+    "children": 273.1,
+    "owns_car": 148.8,
+    "not_employed": 47.8
+  },
+  "mlflow_run_id": "e9faede1c02f4230b57479607f5e2273",
+  "data": {
+    "source": "Kaggle Home Credit Default Risk, application_train.csv",
+    "md5": "d928ad98b15abea9240ee1a5ab1905e2",
+    "n_train": 215257,
+    "n_valid": 46127,
+    "n_test": 46127,
+    "default_rate": 0.0807
+  },
+  "seconds": 23.8,
+  "baselines": [
+    {
+      "model": "Average bureau score, no training",
+      "auc": 0.7177,
+      "gini": 0.4354,
+      "ks": 0.3259,
+      "pr_auc": 0.1948,
+      "brier": 0.24629,
+      "log_loss": 0.69539,
+      "ece": 0.4098
+    },
+    {
+      "model": "Logistic regression, same 37 features",
+      "auc": 0.7466,
+      "gini": 0.4932,
+      "ks": 0.3696,
+      "pr_auc": 0.2273,
+      "brier": 0.06852,
+      "log_loss": 0.24948,
+      "ece": 0.00396
+    },
+    {
+      "model": "LightGBM without the 3 bureau scores",
+      "auc": 0.7168,
+      "gini": 0.4335,
+      "ks": 0.32,
+      "pr_auc": 0.1886,
+      "brier": 0.07028,
+      "log_loss": 0.25746,
+      "ece": 0.00314
+    },
+    {
+      "model": "LightGBM + 4 application columns the API leaves out",
+      "auc": 0.7676,
+      "gini": 0.5352,
+      "ks": 0.4014,
+      "pr_auc": 0.2517,
+      "brier": 0.06737,
+      "log_loss": 0.2435,
+      "ece": 0.00208
+    },
+    {
+      "model": "This model (API contract, 37 features)",
+      "auc": 0.7697,
+      "gini": 0.5395,
+      "ks": 0.4039,
+      "pr_auc": 0.2554,
+      "brier": 0.06722,
+      "log_loss": 0.24286,
+      "ece": 0.00253
+    }
+  ]
+}

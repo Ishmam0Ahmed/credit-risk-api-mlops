@@ -1,0 +1,4 @@
+# Training + serving. Pinned to the versions the committed model was trained and tested with.
+-r requirements-serve.txt
+scikit-learn==1.9.1
+pyarrow==27.0.0

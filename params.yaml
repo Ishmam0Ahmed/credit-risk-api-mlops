@@ -1,0 +1,45 @@
+# Every setting the pipeline uses. `credit-risk train` logs this file with each run.
+data:
+  dir: data/raw                 # where the Kaggle extract (notebooks/data_extract.ipynb) is unzipped
+  valid_size: 0.15              # early stopping + policy checks
+  test_size: 0.15               # untouched hold-out: every reported number comes from here
+  seed: 42
+
+model:
+  objective: binary
+  learning_rate: 0.03
+  num_leaves: 31
+  min_child_samples: 100
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  lambda_l2: 5.0
+  cat_smooth: 20
+  min_data_per_group: 100
+  num_boost_round: 3000
+  early_stopping_rounds: 150
+  exclude_features: []          # e.g. [ext_source_1, ...] to train a challenger without bureau scores
+
+policy:                         # turns a probability of default (PD) into a decision
+  margin: 0.12                  # a repaid loan earns 12% of its amount
+  lgd: 0.60                     # a default loses 60% of its amount (loss given default)
+  refer_pd: 0.10                # PD from here up to break-even goes to a human underwriter
+  # decline_pd is derived: break-even PD = margin / (margin + lgd) = 0.1667
+  score:                        # bank-style points: 600 points = 50:1 good:bad odds, +20 points doubles the odds
+    base_score: 600
+    base_odds: 50
+    pdo: 20
+
+gate:                           # a new model is promoted only if every check passes
+  min_auc: 0.75
+  max_auc_drop_vs_production: 0.005
+  max_ece: 0.01
+  max_gender_auc_gap: 0.03
+  min_approval_ratio: 0.80      # four-fifths rule on approval rates between genders
+  max_parity_error: 1.0e-9      # browser/JSON export must reproduce the booster's raw score
+  max_p95_latency_ms: 50.0      # single-request latency through the full API stack, in-process
+
+drift:
+  bins: 10                      # decile bins from the training data
+  moderate: 0.10                # PSI 0.10-0.25: investigate
+  major: 0.25                   # PSI > 0.25: act (retrain or roll back)

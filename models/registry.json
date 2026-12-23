@@ -1,0 +1,49 @@
+{
+  "production": "v1",
+  "versions": {
+    "v1": {
+      "name": "contract-model",
+      "metrics": {
+        "auc": 0.7697,
+        "gini": 0.5395,
+        "ks": 0.4039,
+        "pr_auc": 0.2554,
+        "brier": 0.06722,
+        "log_loss": 0.24286,
+        "ece": 0.00253
+      },
+      "n_trees": 526,
+      "data_md5": "d928ad98b15abea9240ee1a5ab1905e2",
+      "n_features": 37,
+      "gate_passed": true,
+      "registered_at": "2026-12-23T09:24:00+00:00",
+      "status": "production",
+      "promoted_at": "2026-12-23T09:24:02+00:00"
+    },
+    "v2": {
+      "name": "no-bureau-challenger",
+      "metrics": {
+        "auc": 0.7168,
+        "gini": 0.4335,
+        "ks": 0.32,
+        "pr_auc": 0.1886,
+        "brier": 0.07028,
+        "log_loss": 0.25746,
+        "ece": 0.00314
+      },
+      "n_trees": 664,
+      "data_md5": "d928ad98b15abea9240ee1a5ab1905e2",
+      "n_features": 30,
+      "gate_passed": false,
+      "registered_at": "2026-12-23T09:25:04+00:00",
+      "status": "rejected"
+    }
+  },
+  "history": [
+    {
+      "production": "v1",
+      "previous": null,
+      "at": "2026-12-23T09:24:02+00:00"
+    }
+  ]
+}

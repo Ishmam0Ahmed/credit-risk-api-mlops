@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "hold-out AUC",
+      "value": 0.7697,
+      "threshold": 0.75,
+      "passed": true,
+      "rule": "AUC on the untouched 15% hold-out must reach the floor"
+    },
+    {
+      "check": "calibration (ECE)",
+      "value": 0.00253,
+      "threshold": 0.01,
+      "passed": true,
+      "rule": "predicted PDs must match observed default rates; decisions use PD cut-offs"
+    },
+    {
+      "check": "gender AUC gap",
+      "value": 0.0013,
+      "threshold": 0.03,
+      "passed": true,
+      "rule": "the model must rank risk about equally well for women and men"
+    },
+    {
+      "check": "approval-rate ratio",
+      "value": 0.9211,
+      "threshold": 0.8,
+      "passed": true,
+      "rule": "four-fifths rule: lower approval rate / higher approval rate"
+    },
+    {
+      "check": "export parity",
+      "value": 1.1102230246251565e-16,
+      "threshold": 1e-09,
+      "passed": true,
+      "rule": "the JSON export must reproduce the booster's raw scores (max abs difference)"
+    },
+    {
+      "check": "p95 latency (ms)",
+      "value": 4.73,
+      "threshold": 50.0,
+      "passed": true,
+      "rule": "single /v1/score request through validation, features, model and policy"
+    }
+  ],
+  "version": "v1",
+  "compared_with": null
+}

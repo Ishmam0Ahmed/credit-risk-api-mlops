@@ -1,0 +1,12 @@
+# docker compose up --build   ->  API on http://localhost:8000/docs
+services:
+  api:
+    build: .
+    image: credit-risk-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - WORKERS=2
+      - LOG_LEVEL=INFO
+      # - CREDIT_RISK_API_KEY=change-me    # uncomment to require an X-API-Key header on /v1/*
+    restart: unless-stopped

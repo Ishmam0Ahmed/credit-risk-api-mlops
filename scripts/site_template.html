@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Desk, on call · a credit-risk model running as a production API</title>
+<meta name="description" content="A LightGBM credit-risk model trained on 307,511 Home Credit applicants, served as a FastAPI service with a data contract, quality gate, model registry and drift monitoring. The real model runs in this page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23222a27'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%235fd38d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141a18; --bg2:#182019; --panel:#212a26; --panel2:#29332e; --well:#101513;
+  --line:#36423c; --line2:#46534c;
+  --ink:#ebe6d9; --dim:#a3ada6; --faint:#76827b;
+  --amber:#ffc25c; --green:#5fd38d; --orange:#f59a3c; --red:#ff6a5a; --cyan:#7cd6cf;
+  --paper:#f2eddf; --paper2:#e6dfcc; --pink:#1f1c18;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:18px 18px}
+a{color:var(--amber)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:28px;padding-right:28px}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+header.bar{position:sticky;top:0;z-index:20;background:rgba(20,26,24,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font:700 20px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(95,211,141,.18),0 0 10px var(--green);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+nav.sec{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.sec::-webkit-scrollbar{display:none}
+nav.sec a{font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:8px 10px;border-radius:4px;white-space:nowrap}
+nav.sec a:hover{color:var(--ink);background:var(--panel)}
+.bar .code{font:500 12px/1 var(--mono);color:var(--ink);border:1px solid var(--line2);padding:8px 11px;border-radius:4px;text-decoration:none;white-space:nowrap}
+.bar .code:hover{border-color:var(--amber);color:var(--amber)}
+@media (max-width:1000px){nav.sec{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:22px}}
+
+/* ---------- panels ---------- */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 0 rgba(0,0,0,.4);
+  background-image:radial-gradient(circle at 11px 11px,#56615b 2px,#2c3531 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 11px) 11px,#56615b 2px,#2c3531 2.6px,transparent 3.2px),radial-gradient(circle at 11px calc(100% - 11px),#56615b 2px,#2c3531 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 11px) calc(100% - 11px),#56615b 2px,#2c3531 2.6px,transparent 3.2px)}
+.engr{font:600 12px/1.2 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.lamp{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3b4741;vertical-align:middle;flex:none}
+.lamp.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.lamp.warn{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.lamp.bad{background:var(--red);box-shadow:0 0 8px var(--red)}
+
+section.s{padding-top:72px;padding-bottom:8px}
+.shead{display:flex;align-items:flex-end;gap:20px;margin-bottom:10px;flex-wrap:wrap}
+.shead .no{font:700 15px/1 var(--mono);color:var(--bg);background:var(--amber);padding:6px 8px;border-radius:3px}
+.shead h2{font:700 clamp(30px,4vw,44px)/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;margin:0}
+.shead .engr{padding-bottom:4px}
+.lede{max-width:780px;color:var(--dim);margin:0 0 26px}
+.lede b{color:var(--ink);font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{padding-top:54px;padding-bottom:10px}
+.kicker{font:500 12.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+.kicker b{color:var(--amber);font-weight:500}
+h1{font:700 clamp(44px,7.4vw,92px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.01em;margin:16px 0 18px}
+h1 em{font-style:normal;color:var(--amber)}
+.intro{max-width:760px;font-size:17px;color:var(--dim);margin:0 0 30px}
+.intro b{color:var(--ink);font-weight:600}
+
+.floor{padding:18px 18px 16px}
+.floorhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;padding:0 8px}
+.floorhead .btn{margin-left:auto}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1.15fr);gap:16px;align-items:stretch;min-height:210px}
+.intake,.outbox{background:var(--well);border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}
+.intake{background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.035) 22px 24px)}
+.intake .engr,.outbox>.engr{position:absolute;top:9px;left:12px}
+.belt{position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--line2) 0 10px,transparent 10px 18px);animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:18px 0}}
+.tag{position:absolute;top:50%;left:12px;transform:translate(0,-50%);background:var(--paper);color:var(--pink);font:500 11px/1.35 var(--mono);padding:7px 9px 7px 14px;border-radius:3px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.tag::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--bg)}
+.tag b{display:block;font-weight:600}
+.tag.go{animation:travel 1.05s cubic-bezier(.5,0,.75,1) forwards}
+@keyframes travel{to{left:calc(100% - 20px);transform:translate(0,-50%) scale(.85);opacity:.2}}
+.machine{background:linear-gradient(#2e3833,#232b27);border:1px solid var(--line2);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;position:relative}
+.machine .ep{font:600 13px/1.2 var(--mono);color:var(--ink)}
+.machine .lamps{display:flex;gap:7px}
+.readout{font:600 30px/1 var(--mono);color:var(--amber);text-shadow:0 0 12px rgba(255,194,92,.35);background:var(--well);border:1px solid var(--line);border-radius:5px;padding:8px 12px;min-width:150px}
+.readout small{font-size:12px;color:var(--dim);text-shadow:none;margin-left:4px}
+.machine .sub{font:500 11px/1.3 var(--mono);color:var(--faint)}
+.machine.busy .lamp.l1{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.tickets{position:absolute;inset:34px 12px 10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--paper);color:var(--pink);border-radius:3px;padding:6px 10px;font:500 11.5px/1.2 var(--mono);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}}
+.ticket .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5a554c}
+.stamp{font:700 11px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;padding:4px 6px;border:2px solid;border-radius:3px;transform:rotate(-3deg)}
+.stamp.approve{color:#1d8a4c}.stamp.refer{color:#b8661a}.stamp.decline{color:#c8382a}
+.counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.ctr{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+.ctr .v{font:600 22px/1.1 var(--mono);color:var(--ink)}
+.ctr .k{font:600 11px/1.3 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.ctr.approve .v{color:var(--green)}.ctr.refer .v{color:var(--orange)}.ctr.decline .v{color:var(--red)}
+.btn{font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:9px 13px;cursor:pointer;box-shadow:0 2px 0 #0c100e}
+.btn:hover{border-color:var(--amber);color:var(--amber)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.hot{background:var(--amber);color:#1b1407;border-color:var(--amber)}
+.btn.hot:hover{color:#1b1407;filter:brightness(1.07)}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.dial{padding:16px 18px}
+.dial .v{font:600 34px/1 var(--mono);color:var(--amber);text-shadow:0 0 14px rgba(255,194,92,.25)}
+.dial .k{color:var(--dim);font-size:13.5px;margin-top:8px;line-height:1.4}
+
+/* ---------- console ---------- */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.form{padding:18px 20px 20px}
+.formtop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 6px}
+legend{font:600 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);padding:0 8px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld label{font:500 11.5px/1.25 var(--mono);color:var(--dim);display:flex;justify-content:space-between;gap:6px}
+.fld label span{color:var(--faint)}
+.fld input[type=number],.fld select{width:100%;background:var(--well);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:500 13px/1 var(--mono);padding:8px 9px;min-width:0}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,194,92,.18)}
+.fld.err input,.fld.err select{border-color:var(--red);box-shadow:0 0 0 2px rgba(255,106,90,.18)}
+.fld .tgl{display:flex;gap:6px}
+.tgl button{flex:1;font:600 12px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;padding:8px 6px;background:var(--well);color:var(--faint);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.tgl button.on{color:#14201a;background:var(--green);border-color:var(--green)}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center}
+.slider input[type=range]{width:100%;accent-color:var(--amber);min-width:0}
+.slider .nv{font:500 12.5px/1 var(--mono);color:var(--ink);text-align:right}
+.slider.null .nv{color:var(--faint)}
+.slider.null input[type=range]{opacity:.35}
+.nullbtn{font:500 10.5px/1 var(--mono);color:var(--faint);background:none;border:1px dashed var(--line2);border-radius:3px;padding:2px 5px;cursor:pointer}
+.nullbtn.on{color:var(--amber);border-color:var(--amber)}
+
+.out{display:flex;flex-direction:column;gap:18px;min-width:0}
+.meter{padding:16px 18px 18px}
+.meterrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:center}
+.gauge{width:100%;height:auto;display:block}
+.gauge .needle{transition:transform .55s cubic-bezier(.3,1.4,.5,1);transform-origin:150px 140px}
+.big{display:flex;flex-direction:column;gap:10px}
+.big .readout{font-size:38px;min-width:0;text-align:center}
+.big .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big .row .readout{font-size:22px;padding:8px}
+.big .cap{font:600 11px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:5px}
+.verdict{display:flex;align-items:center;gap:10px;justify-content:center;font:700 22px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:9px;border-radius:5px;border:2px solid currentColor}
+.verdict.approve{color:var(--green)}.verdict.refer{color:var(--orange)}.verdict.decline{color:var(--red)}.verdict.reject{color:var(--red)}
+
+.receipt{background:var(--paper);color:var(--pink);border-radius:2px;padding:18px 18px 22px;position:relative;font:500 12.5px/1.55 var(--mono);
+  -webkit-mask:radial-gradient(circle 6px at 50% 0,transparent 98%,#000) 0 0/16px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 100%/16px 51% repeat-x;
+  mask:radial-gradient(circle 6px at 50% 0,transparent 98%,#000) 0 0/16px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 100%/16px 51% repeat-x}
+.rtabs{display:flex;gap:4px;margin-bottom:10px;border-bottom:1px dashed #b9b19c;padding-bottom:9px;flex-wrap:wrap}
+.rtabs button{font:600 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid transparent;color:#7b7466;padding:6px 9px;border-radius:3px;cursor:pointer}
+.rtabs button.on{border-color:#2b2824;color:#2b2824}
+.rtabs .http{margin-left:auto;font:600 12px/1 var(--mono);align-self:center}
+.http.ok{color:#1d8a4c}.http.bad{color:#c8382a}
+pre.json{margin:0;white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto}
+.json .k{color:#6d4b1f}.json .s{color:#1d6b4a}.json .n{color:#9b2c1d}.json .l{color:#4b5ec2}
+.bigstamp{position:absolute;right:18px;top:56px;font:700 26px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;border:3px solid;padding:6px 10px;border-radius:4px;transform:rotate(-9deg);opacity:.85;pointer-events:none;mix-blend-mode:multiply}
+.bigstamp.approve{color:#1d8a4c}.bigstamp.refer{color:#c0701f}.bigstamp.decline,.bigstamp.reject{color:#c8382a}
+.reasons{padding:16px 18px}
+.rsn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.rsn:first-of-type{border-top:0}
+.rsn .lbl{font-size:13.5px}
+.rsn .lbl small{display:block;font:500 11px/1.3 var(--mono);color:var(--faint)}
+.rsn .bar{position:relative;height:14px;background:var(--well);border-radius:2px}
+.rsn .bar i{position:absolute;top:0;bottom:0;border-radius:2px}
+.rsn .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line2)}
+.rsn .val{font:500 12.5px/1 var(--mono);text-align:right}
+.up{color:var(--red)}.down{color:var(--green)}
+.note{font-size:13px;color:var(--faint);margin:10px 0 0}
+
+/* ---------- pipeline / gate ---------- */
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-bottom:22px;position:relative}
+.st{position:relative;padding:0 8px;text-align:center}
+.st .node{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;background:var(--panel2);border:2px solid var(--line2);display:grid;place-items:center;font:700 15px/1 var(--mono);color:var(--amber);position:relative;z-index:1}
+.st.ok .node{border-color:var(--green)}
+.st::before{content:"";position:absolute;top:24px;left:-50%;right:50%;height:2px;background:var(--line2)}
+.st:first-child::before{display:none}
+.st h4{margin:0;font:700 16px/1.1 var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.st p{margin:4px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--dim)}
+.versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ver h3{margin:0 0 2px;font:700 26px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font:600 11.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:3px}
+.chip.prod{background:var(--green);color:#10251a}.chip.rej{background:var(--red);color:#2a0d09}
+.ver .sub{font:500 12px/1.4 var(--mono);color:var(--dim);margin-bottom:12px}
+.chk{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.chk .val{font:500 12.5px/1 var(--mono);white-space:nowrap}
+.chk .val small{color:var(--faint)}
+.chk.fail .val{color:var(--red)}
+.cmd{margin-top:14px;font:500 12.5px/1.6 var(--mono);background:var(--well);border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--dim);overflow-x:auto;white-space:pre}
+.cmd b{color:var(--amber);font-weight:500}
+
+/* ---------- drift ---------- */
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.scen button{font:600 13px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;background:var(--panel);color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:9px 12px;cursor:pointer;text-align:left}
+.scen button small{display:block;font:500 10.5px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--faint);margin-top:2px}
+.scen button.on{border-color:var(--amber);color:var(--ink);box-shadow:inset 0 0 0 1px var(--amber)}
+.driftgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.meters{padding:14px 16px}
+.mrow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 52px 12px;gap:10px;align-items:center;padding:4px 6px;border-radius:4px;cursor:pointer;border:1px solid transparent;width:100%;background:none;color:inherit;text-align:left;font:inherit}
+.mrow:hover{background:var(--panel2)}
+.mrow.sel{border-color:var(--line2);background:var(--panel2)}
+.mrow .f{font:500 12px/1.2 var(--mono);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .trk{position:relative;height:10px;border-radius:2px;background:linear-gradient(90deg,#26332c 0 var(--z1),#3a3423 var(--z1) var(--z2),#3d2522 var(--z2))}
+.mrow .trk i{position:absolute;left:0;top:2px;bottom:2px;border-radius:1px;background:var(--ink);transition:width .5s}
+.mrow .trk i.moderate{background:var(--orange)}.mrow .trk i.major{background:var(--red)}
+.mrow .p{font:500 12px/1 var(--mono);text-align:right}
+.mscale{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 52px 12px;gap:10px;padding:2px 6px 8px;font:500 10.5px/1 var(--mono);color:var(--faint)}
+.mscale div{position:relative;height:12px}
+.mscale div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.detail{padding:16px 18px;position:sticky;top:74px}
+.detail h3{margin:0;font:600 16px/1.2 var(--mono)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);margin:8px 0 6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.histo{width:100%;height:auto;display:block}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+
+/* ---------- fairness / card ---------- */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fair .row{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.2fr);gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.fair .row:first-of-type{border-top:0}
+.fair .row .v{font:500 13px/1 var(--mono);text-align:right}
+.pair{display:flex;flex-direction:column;gap:3px}
+.pair i{display:block;height:6px;border-radius:2px}
+.pair .w{background:var(--cyan)}.pair .m{background:var(--amber)}
+.fairhead{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.2fr);gap:12px;font:600 11.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding-bottom:8px}
+.fairhead .v{text-align:right}
+.callout{border-left:3px solid var(--amber);padding:2px 0 2px 14px;color:var(--dim);font-size:14px}
+.callout b{color:var(--ink)}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--dim)}
+.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.band{background:var(--well);border:1px solid var(--line);border-top:3px solid;border-radius:5px;padding:10px 12px}
+.band.approve{border-top-color:var(--green)}.band.refer{border-top-color:var(--orange)}.band.decline{border-top-color:var(--red)}
+.band .v{font:600 24px/1.1 var(--mono)}
+.band .k{font-size:12.5px;color:var(--dim);line-height:1.4}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{font:600 11.5px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line2)}
+table.t td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-family:var(--mono);font-size:12.5px}
+table.t code{font:500 12px/1 var(--mono);color:var(--amber)}
+.tablewrap{overflow-x:auto}
+pre.prom{margin:0;font:500 11.5px/1.55 var(--mono);color:var(--cyan);background:var(--well);border:1px solid var(--line);border-radius:6px;padding:12px 14px;max-height:280px;overflow:auto;white-space:pre}
+.fine{color:var(--dim);font-size:14px}
+.fine li{margin-bottom:8px}
+.fine b{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:26px 0 40px;color:var(--faint);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.loading{color:var(--faint);font:500 12px/1 var(--mono)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .console{grid-template-columns:minmax(0,1fr)}
+  .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .out .reasons{grid-column:1 / -1}
+  .driftgrid{grid-template-columns:minmax(0,1fr)}
+  .detail{position:static}
+}
+@media (max-width:900px){
+  .lane{grid-template-columns:minmax(0,1fr) 170px minmax(0,1.15fr)}
+  .readout{min-width:0;font-size:24px}
+  .dials{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .counters .ctr:nth-child(n+4){grid-column:span 1}
+  .track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+  .st:nth-child(4)::before{display:none}
+  .versions,.two{grid-template-columns:minmax(0,1fr)}
+  .out{display:flex}
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .bar .code{display:none}
+  .lane{grid-template-columns:minmax(0,1fr);min-height:0}
+  .intake{height:100px}
+  .intake .tag{top:62%}
+  .machine{flex-direction:row;flex-wrap:wrap;justify-content:space-between;padding:12px}
+  .outbox{height:190px}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .counters .ctr:first-child{grid-column:1 / -1}
+  .grid2{grid-template-columns:1fr 1fr;gap:8px 10px}
+  .meterrow{grid-template-columns:minmax(0,1fr)}
+  .mrow,.mscale{grid-template-columns:minmax(0,118px) minmax(0,1fr) 44px 10px;gap:7px}
+  .bands,.mix{grid-template-columns:1fr 1fr 1fr}
+  .band .v{font-size:19px}
+  .fair .row,.fairhead{grid-template-columns:minmax(0,1fr) 70px minmax(0,.8fr)}
+  .rsn{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) 54px}
+  .panel{padding:16px}
+  .dial .v{font-size:27px}
+  .track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st:nth-child(4)::before{display:block}.st:nth-child(odd)::before{display:none}
+}
+@media (max-width:430px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .dials{grid-template-columns:1fr 1fr}
+  .dial .v{font-size:23px}
+  .summary{grid-template-columns:1fr 1fr}
+  .bands .band .k{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Credit Desk</a>
+    <nav class="sec" aria-label="Sections">
+      <a href="#counter">The counter</a>
+      <a href="#gate">The gate</a>
+      <a href="#monitor">The monitor</a>
+      <a href="#scales">The scales</a>
+      <a href="#card">Model card</a>
+      <a href="#engine">Engine room</a>
+      <a href="#fine">Fine print</a>
+    </nav>
+    <a class="code" href="https://github.com/Ishmam0Ahmed/credit-risk-api-mlops">code ↗</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <div class="kicker">HOME CREDIT · <b id="kN">307,511</b> APPLICANTS · FASTAPI · DOCKER · CI/CD · DRIFT MONITORING</div>
+  <h1>A credit model,<br><em>on duty.</em></h1>
+  <p class="intro">The credit-risk model from my <a href="https://ishmam0ahmed.github.io/credit-risk-scoring-home-credit/">earlier project</a>, rebuilt as a service a bank could run. Every request is <b>checked against a data contract</b>, scored by LightGBM, turned into <b>approve / refer / decline</b> and logged for <b>drift monitoring</b>. A new model only goes live if it <b>passes a quality gate</b>. Below, the real production model (all <span id="kTrees">526</span> trees) scores real Kaggle test applicants <b>inside your browser</b>, with the same numbers the API returns.</p>
+
+  <div class="panel floor" aria-label="Live request replay">
+    <div class="floorhead">
+      <span class="engr">Live replay · Kaggle test applicants, scored in this page</span>
+      <button class="btn" id="pauseBtn" type="button">Pause</button>
+    </div>
+    <div class="lane">
+      <div class="intake"><span class="engr">Inbound requests</span><div class="belt"></div><div id="intake"></div></div>
+      <div class="machine" id="machine">
+        <div class="lamps"><i class="lamp l1"></i><i class="lamp on"></i><i class="lamp on"></i></div>
+        <div class="ep">POST /v1/score</div>
+        <div class="readout" id="lastPd">–<small>PD</small></div>
+        <div class="sub" id="lastMs">model <span id="mv">v1</span> · loading…</div>
+      </div>
+      <div class="outbox"><span class="engr">Decisions</span><div class="tickets" id="tickets"></div></div>
+    </div>
+    <div class="counters" aria-live="polite">
+      <div class="ctr"><div class="v" id="cServed">0</div><div class="k">requests served</div></div>
+      <div class="ctr approve"><div class="v" id="cApprove">0</div><div class="k">approve</div></div>
+      <div class="ctr refer"><div class="v" id="cRefer">0</div><div class="k">refer</div></div>
+      <div class="ctr decline"><div class="v" id="cDecline">0</div><div class="k">decline</div></div>
+      <div class="ctr"><div class="v" id="cMs">–</div><div class="k">ms per score, here</div></div>
+    </div>
+  </div>
+
+  <div class="dials">
+    <div class="panel dial"><div class="v" id="dAuc">0.770</div><div class="k">ROC AUC on 46,127 held-out applicants, from a 26-field application form</div></div>
+    <div class="panel dial"><div class="v" id="dP95">4.7 ms</div><div class="k">p95 latency of one request through validation, features, model and policy</div></div>
+    <div class="panel dial"><div class="v" id="dGate">6 / 6</div><div class="k">quality-gate checks passed by v1; the weaker challenger v2 was blocked</div></div>
+    <div class="panel dial"><div class="v" id="dTests">–</div><div class="k">automated tests in CI, including the API, golden outputs and this page's scorer</div></div>
+  </div>
+</section>
+
+<!-- I. COUNTER -->
+<section class="s wrap" id="counter">
+  <div class="shead"><span class="no">01</span><h2>The counter</h2><span class="engr">POST /v1/score?explain=true</span></div>
+  <p class="lede">Fill in an application and watch the response the API would send back. Validation uses the API's own <b>JSON schema</b>, so an out-of-contract value gets the same <b>422</b> instead of a score. Reason codes are <b>exact TreeSHAP values</b> computed in this page, matching LightGBM to 15 decimal places.</p>
+  <div class="console">
+    <div class="panel form">
+      <div class="formtop">
+        <button class="btn hot" id="nextReal" type="button">Next real applicant</button>
+        <button class="btn" id="loadExample" type="button">API example</button>
+        <button class="btn danger" id="breakIt" type="button">Break the contract</button>
+      </div>
+      <form id="appForm" autocomplete="off" onsubmit="return false"></form>
+      <p class="note" id="srcNote">Showing the example from the API docs.</p>
+    </div>
+    <div class="out">
+      <div class="panel meter">
+        <div class="meterrow">
+          <svg class="gauge" id="gauge" viewBox="0 0 300 206" role="img" aria-label="Probability of default gauge"></svg>
+          <div class="big">
+            <div class="verdict" id="verdict">–</div>
+            <div class="row">
+              <div><div class="readout" id="rScore">–</div><div class="cap">points</div></div>
+              <div><div class="readout" id="rBand">–</div><div class="cap">risk band</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="receipt" id="receipt">
+        <div class="rtabs" role="tablist">
+          <button class="on" data-tab="resp" type="button">Response</button>
+          <button data-tab="req" type="button">Request</button>
+          <button data-tab="curl" type="button">curl</button>
+          <span class="http ok" id="httpCode">200 OK</span>
+        </div>
+        <pre class="json" id="rBody">loading model…</pre>
+        <div class="bigstamp" id="bigStamp" hidden></div>
+      </div>
+      <div class="panel reasons">
+        <div class="engr" style="margin-bottom:8px">Reason codes · what moved this applicant's score</div>
+        <div id="rsn"></div>
+        <p class="note">Values are contributions to the log-odds of default. Red pushes towards default, green away from it. They add up (with the average) to the model's score.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- II. GATE -->
+<section class="s wrap" id="gate">
+  <div class="shead"><span class="no">02</span><h2>The gate</h2><span class="engr">train → evaluate → gate → register → serve</span></div>
+  <p class="lede">Training is one command. It ends with a <b>quality gate</b>: a model that misses any check is registered as <b>rejected</b> and never served. To prove the gate bites, I trained a deliberately weaker challenger without the three credit-bureau scores. It was blocked, and v1 stayed in production.</p>
+  <div class="panel" style="padding-top:26px">
+    <div class="track" id="track"></div>
+    <div class="versions" id="versions"></div>
+    <div class="cmd"><b>$</b> credit-risk train --baselines            <span style="color:var(--faint)"># v1: gate passed, promoted</span>
+<b>$</b> credit-risk train --exclude-bureau       <span style="color:var(--faint)"># v2: gate failed, registered as rejected</span>
+<b>$</b> credit-risk promote v1                   <span style="color:var(--faint)"># rollback is one command; old versions are never deleted</span></div>
+  </div>
+</section>
+
+<!-- III. MONITOR -->
+<section class="s wrap" id="monitor">
+  <div class="shead"><span class="no">03</span><h2>The monitor</h2><span class="engr">population stability index · 26 fields + the score</span></div>
+  <p class="lede">The model is trained once; the world keeps moving. The monitor compares incoming traffic with the training data, field by field, using the <b>PSI</b> credit-risk teams use (under 0.10 stable, 0.10–0.25 investigate, over 0.25 act). Kaggle's own test applicants make a real first test: the share of <b>revolving loans falls from 9.6% to 0.9%</b>, and the monitor flags it. The other scenarios re-score the 400 replayed applicants live after a simulated change.</p>
+  <div class="scen" id="scen"></div>
+  <div class="summary" id="dsum"></div>
+  <p class="note" id="dnote" style="margin:-4px 0 14px"></p>
+  <div class="driftgrid">
+    <div class="panel meters">
+      <div class="mscale" id="mscale"></div>
+      <div id="meters"></div>
+    </div>
+    <div class="panel detail" id="detail"></div>
+  </div>
+</section>
+
+<!-- IV. SCALES -->
+<section class="s wrap" id="scales">
+  <div class="shead"><span class="no">04</span><h2>The scales</h2><span class="engr">fairness audit by gender · hold-out set</span></div>
+  <p class="lede">Gender is not a model input and not an API field. It is kept only for this audit, which runs in every training run and is part of the gate.</p>
+  <div class="two">
+    <div class="panel fair" id="fair"></div>
+    <div class="panel">
+      <div class="engr" style="margin-bottom:12px">Reading it honestly</div>
+      <div id="fairText"></div>
+    </div>
+  </div>
+</section>
+
+<!-- V. CARD -->
+<section class="s wrap" id="card">
+  <div class="shead"><span class="no">05</span><h2>Model card</h2><span class="engr">what the model can and can't do</span></div>
+  <p class="lede">Every number comes from the untouched 15% hold-out set: <b><span id="nTest">46,127</span> applicants</b> the model never saw while training or choosing its settings.</p>
+  <div class="two">
+    <div class="panel">
+      <div class="engr">The ladder · same hold-out set, ROC AUC</div>
+      <svg class="chart" id="ladder" viewBox="0 0 560 250" role="img" aria-label="AUC of comparison models"></svg>
+      <p class="note" id="ladderNote"></p>
+    </div>
+    <div class="panel">
+      <div class="engr">Calibration · predicted vs observed default rate, by decile</div>
+      <svg class="chart" id="calib" viewBox="0 0 560 250" role="img" aria-label="Calibration chart"></svg>
+      <p class="note" id="calibNote"></p>
+    </div>
+    <div class="panel">
+      <div class="engr">The policy · what the bands do on the hold-out set</div>
+      <div class="bands" id="bands"></div>
+      <div class="callout" id="policyText"></div>
+    </div>
+    <div class="panel">
+      <div class="engr">What the model leans on · share of split gain</div>
+      <svg class="chart" id="imp" viewBox="0 0 560 300" role="img" aria-label="Feature importance"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- VI. ENGINE -->
+<section class="s wrap" id="engine">
+  <div class="shead"><span class="no">06</span><h2>Engine room</h2><span class="engr">FastAPI · uvicorn · Docker · GitHub Actions · GHCR</span></div>
+  <p class="lede">The service is a container that loads whichever version the registry marks as production. CI lints and tests every push, builds the image, starts it, smoke-tests it with a real applicant, then publishes it to GitHub Container Registry.</p>
+  <div class="two">
+    <div class="panel">
+      <div class="engr">Latency · <span id="latWhere"></span></div>
+      <svg class="chart" id="lat" viewBox="0 0 560 220" role="img" aria-label="Latency histogram"></svg>
+      <div class="bands" id="latStats"></div>
+    </div>
+    <div class="panel">
+      <div class="engr" style="margin-bottom:6px">Endpoints</div>
+      <div class="tablewrap"><table class="t">
+        <thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST /v1/score</code></td><td>one applicant → PD, points, decision, band; <code>?explain=true</code> adds reason codes</td></tr>
+          <tr><td><code>POST /v1/score/batch</code></td><td>up to 1,000 applicants per call</td></tr>
+          <tr><td><code>GET /v1/model</code></td><td>model card: version, metrics, policy, data checksum</td></tr>
+          <tr><td><code>GET /v1/monitoring/drift</code></td><td>PSI of the last 2,000 requests vs training</td></tr>
+          <tr><td><code>GET /metrics</code></td><td>Prometheus counters and latency histogram</td></tr>
+          <tr><td><code>GET /health</code>, <code>/ready</code></td><td>liveness and readiness probes</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Optional API key (<code style="color:var(--amber)">X-API-Key</code>), request IDs on every response, one JSON log line per request with no applicant data in it.</p>
+    </div>
+    <div class="panel">
+      <div class="engr" style="margin-bottom:8px">This page's own counters, in Prometheus format</div>
+      <pre class="prom" id="prom"></pre>
+    </div>
+    <div class="panel">
+      <div class="engr" style="margin-bottom:8px">Run it</div>
+      <div class="cmd" style="margin-top:0"><b>$</b> docker run -p 8000:8000 ghcr.io/ishmam0ahmed/credit-risk-api
+<b>$</b> curl -s localhost:8000/v1/score?explain=true \
+    -H 'content-type: application/json' \
+    -d @tests/data/invalid_request.json   <span style="color:var(--faint)"># → 422</span>
+
+<span style="color:var(--faint)"># or from source</span>
+<b>$</b> pip install -e . && credit-risk serve
+<b>$</b> open http://localhost:8000/docs</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINE PRINT -->
+<section class="s wrap" id="fine">
+  <div class="shead"><span class="no">07</span><h2>Fine print</h2></div>
+  <div class="panel">
+    <ul class="fine">
+      <li><b>This page is not the API.</b> GitHub Pages can only host static files, so the page runs the same model exported to JSON. The export is checked against LightGBM in CI (largest difference in raw score: 0). The API itself runs from the Docker image or from source.</li>
+      <li><b>Labels exist only for loans Home Credit approved</b>, so the model has never seen how rejected applicants would have behaved. The profit figure assumes every referred case is approved after review.</li>
+      <li><b>The margin (12%) and loss given default (60%) are assumptions</b> in <code style="color:var(--amber)">params.yaml</code>, not Home Credit's figures. The decline cut-off follows from them (break-even PD 16.7%).</li>
+      <li><b>The split is random, not by time.</b> The data has no application dates, so the hold-out set shows how the model ranks similar applicants, not how it ages. That is what the drift monitor is for.</li>
+      <li><b>Drift alerts on inputs, not on outcomes.</b> Defaults show up months later; until then PSI on inputs and on the score is the early warning.</li>
+      <li><b>The original project's 7-table model reached 0.796 AUC</b> using credit-bureau and payment history. This service asks only for what is on the application form (0.770), so a client can call it without access to those tables.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Ishmam Ahmed · data from Kaggle's Home Credit Default Risk competition (not redistributed)</span><span><a href="https://github.com/Ishmam0Ahmed/credit-risk-api-mlops">github.com/Ishmam0Ahmed/credit-risk-api-mlops</a></span></div></footer>
+
+<script>
+const D = /*__DATA__*/null;
+/*__SCORER__*/
+</script>
+<script>
+(function(){
+"use strict";
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const fmt = (n, d=0) => Number(n).toLocaleString("en-US", {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (x, d=1) => (x*100).toFixed(d) + "%";
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SVGNS = "http://www.w3.org/2000/svg";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let MODEL = null;
+const tally = {served:0, approve:0, refer:0, decline:0, ms:[], errors:0, lat:[]};
+
+// ---------- static numbers ----------
+$("#kN").textContent = fmt(D.data.n_train + D.data.n_valid + D.data.n_test);
+$("#kTrees").textContent = D.n_trees;
+$("#dAuc").textContent = D.metrics.auc.toFixed(3);
+$("#dP95").textContent = D.latency.p95_ms.toFixed(1) + " ms";
+const g1 = D.gates[D.production];
+$("#dGate").textContent = g1.checks.filter(c=>c.passed).length + " / " + g1.checks.length;
+$("#dTests").textContent = D.n_tests || "–";
+$("#nTest").textContent = fmt(D.data.n_test);
+$("#mv").textContent = D.production;
+
+// ---------- JSON pretty printer ----------
+function jsonHTML(obj){
+  const s = JSON.stringify(obj, null, 2);
+  return esc(s).replace(/(&quot;[^&]*?&quot;)(\s*:)?|\b(true|false|null)\b|-?\d+\.?\d*(e-?\d+)?/g, (m, str, colon, lit) => {
+    if (str) return colon ? `<span class="k">${str}</span>${colon}` : `<span class="s">${str}</span>`;
+    if (lit) return `<span class="l">${m}</span>`;
+    return `<span class="n">${m}</span>`;
+  });
+}
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(16).padStart(2,"0")).join("");
+
+// ---------- contract validation from the API's JSON schema ----------
+const S = D.schema;
+function fieldSpec(name){
+  const p = S.properties[name];
+  if (p.anyOf){ const main = p.anyOf.find(x => x.type !== "null"); return {...main, nullable:true, title:p.title, description:p.description}; }
+  return {...p, nullable:false};
+}
+const quote = (v) => typeof v === "string" ? `'${v}'` : String(v);
+function validate(req){
+  const errs = [];
+  for (const name of Object.keys(S.properties)){
+    const sp = fieldSpec(name), v = req[name];
+    if (v === null || v === undefined || v === ""){
+      if (S.required.includes(name)) errs.push({field:name, message: v === null && !sp.nullable && name in req ? `Input should be a valid ${sp.type === "boolean" ? "boolean" : sp.type}` : "Field required"});
+      continue;
+    }
+    if (sp.enum){ if (!sp.enum.includes(v)){ const e = sp.enum.map(quote); errs.push({field:name, message:`Input should be ${e.slice(0,-1).join(", ")} or ${e.at(-1)}`}); } continue; }
+    if (sp.type === "boolean"){ if (typeof v !== "boolean") errs.push({field:name, message:"Input should be a valid boolean"}); continue; }
+    if (typeof v !== "number" || !Number.isFinite(v)){ errs.push({field:name, message:"Input should be a valid number"}); continue; }
+    if (sp.type === "integer" && !Number.isInteger(v)){ errs.push({field:name, message:"Input should be a valid integer"}); continue; }
+    if (sp.exclusiveMinimum !== undefined && !(v > sp.exclusiveMinimum)) errs.push({field:name, message:`Input should be greater than ${sp.exclusiveMinimum}`});
+    else if (sp.minimum !== undefined && v < sp.minimum) errs.push({field:name, message:`Input should be greater than or equal to ${sp.minimum}`});
+    else if (sp.maximum !== undefined && v > sp.maximum) errs.push({field:name, message:`Input should be less than or equal to ${sp.maximum}`});
+  }
+  return errs;
+}
+
+// ---------- the form ----------
+const GROUPS = [
+  ["The loan", ["contract_type","credit_amount","annuity","goods_price"]],
+  ["Credit-bureau scores", ["ext_source_1","ext_source_2","ext_source_3"]],
+  ["The applicant", ["age_years","income_total","income_type","education","family_status","children","family_members"]],
+  ["Work and home", ["years_employed","occupation","housing_type","owns_realty","owns_car","car_age_years","region_rating","region_population_relative"]],
+  ["Paper trail", ["years_since_id_change","years_since_registration_change","days_since_phone_change","bureau_enquiries_last_year"]],
+];
+const SLIDERS = new Set(["ext_source_1","ext_source_2","ext_source_3"]);
+const STEP = {age_years:0.1, years_employed:0.1, car_age_years:1, region_population_relative:0.0001, years_since_id_change:0.1, years_since_registration_change:0.1, days_since_phone_change:1, bureau_enquiries_last_year:1};
+let state = {...D.example};
+const form = $("#appForm");
+function buildForm(){
+  form.innerHTML = "";
+  for (const [title, names] of GROUPS){
+    const fs = document.createElement("fieldset");
+    fs.innerHTML = `<legend>${title}</legend><div class="grid2"></div>`;
+    const g = fs.querySelector(".grid2");
+    for (const name of names){
+      const sp = fieldSpec(name);
+      const d = document.createElement("div");
+      d.className = "fld"; d.dataset.f = name;
+      const lab = `<label for="f_${name}">${name}${sp.nullable ? "<span>nullable</span>" : ""}</label>`;
+      if (sp.type === "boolean"){
+        d.innerHTML = `<label>${name}</label><div class="tgl"><button type="button" data-v="true">yes</button><button type="button" data-v="false">no</button></div>`;
+      } else if (sp.enum){
+        const opts = (sp.nullable ? [`<option value="">null</option>`] : []).concat(sp.enum.map(v => `<option value="${esc(v)}">${esc(v)}</option>`));
+        d.innerHTML = lab + `<select id="f_${name}">${opts.join("")}</select>`;
+      } else if (SLIDERS.has(name)){
+        d.innerHTML = `<label for="f_${name}">${name}<button type="button" class="nullbtn">null</button></label><div class="slider"><input id="f_${name}" type="range" min="0" max="1" step="0.01"><span class="nv"></span></div>`;
+      } else {
+        const st = STEP[name] || (sp.type === "integer" ? 1 : "any");
+        d.innerHTML = lab + `<input id="f_${name}" type="number" step="${st}" ${sp.nullable ? 'placeholder="null"' : ""} inputmode="decimal">`;
+      }
+      g.appendChild(d);
+    }
+    form.appendChild(fs);
+  }
+  form.addEventListener("input", onInput);
+  form.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const name = b.closest(".fld").dataset.f;
+    if (b.dataset.v) state[name] = b.dataset.v === "true";
+    else if (b.classList.contains("nullbtn")) state[name] = state[name] === null ? 0.5 : null;
+    syncForm(); run();
+  });
+}
+function onInput(e){
+  const el = e.target, name = el.closest(".fld").dataset.f, sp = fieldSpec(name);
+  if (sp.enum){ const raw = el.value; state[name] = raw === "" ? null : (sp.type === "integer" ? Number(raw) : raw); }
+  else if (el.value === "") state[name] = null;
+  else state[name] = Number(el.value);
+  if (SLIDERS.has(name)) syncForm();
+  run();
+}
+function syncForm(){
+  for (const d of $$(".fld", form)){
+    const name = d.dataset.f, sp = fieldSpec(name), v = state[name];
+    if (sp.type === "boolean"){ $$("button", d).forEach(b => b.classList.toggle("on", String(v) === b.dataset.v)); continue; }
+    const el = $("#f_" + name);
+    if (sp.enum){
+      if (v !== null && !sp.enum.includes(v) && !$$("option", el).some(o => o.value === String(v))){
+        const o = document.createElement("option"); o.value = String(v); o.textContent = `${v} (not allowed)`; el.appendChild(o);
+      }
+      el.value = v === null ? "" : String(v);
+    } else if (SLIDERS.has(name)){
+      const wrap = d.querySelector(".slider");
+      wrap.classList.toggle("null", v === null);
+      d.querySelector(".nullbtn").classList.toggle("on", v === null);
+      el.value = v === null ? 0.5 : v;
+      d.querySelector(".nv").textContent = v === null ? "null" : Number(v).toFixed(3);
+    } else el.value = v === null || v === undefined ? "" : v;
+  }
+}
+
+// ---------- gauge ----------
+const PMAX = 0.5;
+const ang = (p) => Math.PI * (1 - Math.sqrt(Math.min(Math.max(p,0),PMAX)/PMAX));
+function arc(cx, cy, r, a0, a1){
+  const p0 = [cx + r*Math.cos(a0), cy - r*Math.sin(a0)], p1 = [cx + r*Math.cos(a1), cy - r*Math.sin(a1)];
+  return `M${p0[0].toFixed(2)},${p0[1].toFixed(2)} A${r},${r} 0 0 1 ${p1[0].toFixed(2)},${p1[1].toFixed(2)}`;
+}
+const GX = 150, GY = 140, MONO = "IBM Plex Mono, ui-monospace, monospace", COND = "Barlow Condensed, Arial Narrow, sans-serif";
+function drawGauge(){
+  const pol = D.policy, g = $("#gauge");
+  const zones = [[0, pol.refer_pd, "#5fd38d"], [pol.refer_pd, pol.decline_pd, "#f59a3c"], [pol.decline_pd, PMAX, "#ff6a5a"]];
+  let h = `<path d="${arc(GX,GY,118,Math.PI,0)}" stroke="#101513" stroke-width="22" fill="none"/>`;
+  for (const [a,b,c] of zones) h += `<path d="${arc(GX,GY,118,ang(a),ang(b))}" stroke="${c}" stroke-opacity=".8" stroke-width="14" fill="none"/>`;
+  for (const t of [0, 0.02, 0.05, 0.1, pol.decline_pd, 0.3, 0.5]){
+    const a = ang(t), x1 = GX + 96*Math.cos(a), y1 = GY - 96*Math.sin(a), x2 = GX + 104*Math.cos(a), y2 = GY - 104*Math.sin(a);
+    const lx = GX + 82*Math.cos(a), ly = GY - 82*Math.sin(a) + 4;
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#a3ada6" stroke-width="1.5"/><text x="${lx}" y="${ly}" text-anchor="middle" font-family="${MONO}" font-size="10" fill="#a3ada6">${t === pol.decline_pd ? "16.7" : Math.round(t*100)}%</text>`;
+  }
+  h += `<g class="needle" id="needle"><line x1="${GX}" y1="${GY}" x2="${GX-104}" y2="${GY}" stroke="#ebe6d9" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="${GX}" cy="${GY}" r="8" fill="#29332e" stroke="#ebe6d9" stroke-width="2"/>
+        <text x="${GX}" y="${GY+40}" text-anchor="middle" font-family="${MONO}" font-size="26" font-weight="600" fill="#ffc25c" id="gPd">–</text>
+        <text x="${GX}" y="${GY+60}" text-anchor="middle" font-family="${COND}" font-size="12" letter-spacing="2.4" fill="#76827b">PROBABILITY OF DEFAULT</text>`;
+  g.innerHTML = h;
+}
+function setGauge(p){
+  const deg = p === null ? 0 : (Math.PI - ang(p)) * 180 / Math.PI;
+  $("#needle").style.transform = `rotate(${deg}deg)`;
+  $("#gPd").textContent = p === null ? "—" : (p*100).toFixed(2) + "%";
+}
+
+// ---------- the console ----------
+let tab = "resp", lastReq = null, lastResp = null, lastStatus = 200;
+function clean(req){ const o = {}; for (const k of Object.keys(S.properties)) o[k] = req[k] === undefined ? null : req[k]; return o; }
+function run(){
+  if (!MODEL) return;
+  const req = clean(state);
+  lastReq = req;
+  const errs = validate(req);
+  $$(".fld", form).forEach(d => d.classList.toggle("err", errs.some(e => e.field === d.dataset.f)));
+  const stamp = $("#bigStamp");
+  if (errs.length){
+    lastStatus = 422;
+    lastResp = {error:"request does not match the data contract", request_id: rid(), details: errs};
+    $("#verdict").className = "verdict reject"; $("#verdict").textContent = "422 · no score";
+    $("#rScore").textContent = "—"; $("#rBand").textContent = "—"; setGauge(null);
+    $("#rsn").innerHTML = `<p class="note" style="margin:0">A request that breaks the contract is never scored. The API answers 422 and counts it in <span class="mono">credit_risk_validation_errors_total</span>.</p>`;
+    stamp.hidden = false; stamp.className = "bigstamp reject"; stamp.textContent = "rejected";
+    tally.errors++;
+  } else {
+    const t0 = performance.now();
+    const r = score(MODEL, req, true);
+    tally.lat.push(performance.now() - t0);
+    lastStatus = 200;
+    lastResp = {request_id: rid(), model_version: r.model_version, probability_of_default: r.probability_of_default, score: r.score, decision: r.decision, risk_band: r.risk_band, reasons: r.reasons};
+    $("#verdict").className = "verdict " + r.decision; $("#verdict").textContent = r.decision;
+    $("#rScore").textContent = r.score; $("#rBand").textContent = r.risk_band; setGauge(r._p);
+    stamp.hidden = false; stamp.className = "bigstamp " + r.decision; stamp.textContent = r.decision;
+    const mx = Math.max(0.35, ...r.reasons.map(x => Math.abs(x.log_odds)));
+    $("#rsn").innerHTML = r.reasons.map(x => {
+      const w = Math.abs(x.log_odds)/mx*50, up = x.log_odds > 0;
+      return `<div class="rsn"><div class="lbl">${esc(x.label)}<small>${esc(x.fields.join(" · "))}</small></div>
+        <div class="bar"><i style="${up ? `left:50%;width:${w}%;background:var(--red)` : `right:50%;width:${w}%;background:var(--green)`}"></i></div>
+        <div class="val ${up ? "up" : "down"}">${up ? "+" : "−"}${Math.abs(x.log_odds).toFixed(3)}</div></div>`;
+    }).join("");
+  }
+  renderReceipt();
+  renderProm();
+}
+function renderReceipt(){
+  const code = $("#httpCode");
+  code.textContent = lastStatus === 200 ? "200 OK" : "422 Unprocessable";
+  code.className = "http " + (lastStatus === 200 ? "ok" : "bad");
+  const body = $("#rBody");
+  if (tab === "resp") body.innerHTML = jsonHTML(lastResp);
+  else if (tab === "req") body.innerHTML = jsonHTML(lastReq);
+  else body.textContent = `curl -s -X POST 'http://localhost:8000/v1/score?explain=true' \\\n  -H 'content-type: application/json' \\\n  -d '${JSON.stringify(lastReq)}'`;
+  $("#bigStamp").style.display = tab === "resp" ? "" : "none";
+}
+$$(".rtabs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; $$(".rtabs button").forEach(x => x.classList.toggle("on", x === b)); renderReceipt(); }));
+let realIdx = Math.floor(Math.random()*D.samples.length);
+$("#nextReal").addEventListener("click", () => { realIdx = (realIdx + 1) % D.samples.length; state = {...D.samples[realIdx]}; $("#srcNote").textContent = `Real Kaggle test applicant ${realIdx + 1} of ${D.samples.length} (unlabelled, so nobody knows yet whether they repaid).`; syncForm(); run(); });
+$("#loadExample").addEventListener("click", () => { state = {...D.example}; $("#srcNote").textContent = "Showing the example from the API docs."; syncForm(); run(); });
+$("#breakIt").addEventListener("click", () => { state = {...D.invalid}; $("#srcNote").innerHTML = `This is a <b>real row</b> from Kaggle's test file: its region rating is −1, which the contract does not allow. It is the only one of ${fmt(D.drift.n + D.drift.contract_rejections.n)} test rows that fails.`; syncForm(); run(); });
+
+// ---------- hero replay ----------
+let paused = false, timer = null, rIdx = 0, inView = true;
+const tickets = $("#tickets");
+function tick(){
+  if (!MODEL || paused || !inView) return;
+  const req = D.samples[rIdx % D.samples.length]; rIdx++;
+  const tag = document.createElement("div");
+  tag.className = "tag";
+  tag.innerHTML = `<b>${req.contract_type === "Cash loans" ? "cash" : "revolving"} · ${fmt(req.credit_amount)}</b>age ${Math.round(req.age_years)} · ${esc(req.income_type.toLowerCase())}`;
+  $("#intake").appendChild(tag);
+  const finish = () => {
+    tag.remove();
+    const t0 = performance.now();
+    const r = score(MODEL, req, false);
+    const ms = performance.now() - t0;
+    tally.served++; tally[r.decision]++; tally.ms.push(ms); if (tally.ms.length > 200) tally.ms.shift();
+    $("#machine").classList.add("busy"); setTimeout(() => $("#machine").classList.remove("busy"), 180);
+    $("#lastPd").innerHTML = (r._p*100).toFixed(1) + "%<small>PD</small>";
+    $("#lastMs").innerHTML = `model ${MODEL.version} · scored in ${ms.toFixed(2)} ms`;
+    const t = document.createElement("div");
+    t.className = "ticket";
+    t.innerHTML = `<span class="stamp ${r.decision}">${r.decision}</span><span class="who">${fmt(req.credit_amount)} · ${r.score} pts · band ${r.risk_band}</span><b>${(r._p*100).toFixed(1)}%</b>`;
+    tickets.prepend(t);
+    while (tickets.children.length > 6) tickets.lastChild.remove();
+    for (const k of ["served","approve","refer","decline"]) $("#c" + k[0].toUpperCase() + k.slice(1)).textContent = fmt(tally[k]);
+    const avg = tally.ms.reduce((a,b)=>a+b,0)/tally.ms.length;
+    $("#cMs").textContent = avg.toFixed(2);
+    renderProm();
+  };
+  if (reduced){ finish(); return; }
+  requestAnimationFrame(() => { tag.classList.add("go"); });
+  tag.addEventListener("animationend", finish, {once:true});
+}
+$("#pauseBtn").addEventListener("click", (e) => { paused = !paused; e.target.textContent = paused ? "Resume" : "Pause"; });
+new IntersectionObserver((es) => { inView = es[0].isIntersecting; }).observe($(".floor"));
+
+// ---------- prometheus text from this page's counters ----------
+function renderProm(){
+  const lat = tally.ms.concat(tally.lat), buckets = [0.005,0.01,0.025,0.05,0.1];
+  let cum = 0; const lines = [];
+  lines.push("# TYPE credit_risk_requests_total counter");
+  lines.push(`credit_risk_requests_total{endpoint="/v1/score",status="200"} ${tally.served + tally.lat.length}`);
+  lines.push(`credit_risk_requests_total{endpoint="/v1/score",status="422"} ${tally.errors}`);
+  lines.push("# TYPE credit_risk_decisions_total counter");
+  for (const d of ["approve","refer","decline"]) lines.push(`credit_risk_decisions_total{decision="${d}"} ${tally[d]}`);
+  lines.push(`credit_risk_validation_errors_total ${tally.errors}`);
+  lines.push("# TYPE credit_risk_score_latency_seconds histogram");
+  for (const b of buckets){ cum = lat.filter(x => x/1000 <= b).length; lines.push(`credit_risk_score_latency_seconds_bucket{le="${b}"} ${cum}`); }
+  lines.push(`credit_risk_score_latency_seconds_bucket{le="+Inf"} ${lat.length}`);
+  lines.push(`credit_risk_score_latency_seconds_sum ${(lat.reduce((a,b)=>a+b,0)/1000).toFixed(6)}`);
+  lines.push(`credit_risk_score_latency_seconds_count ${lat.length}`);
+  lines.push(`credit_risk_model_info{version="${D.production}"} 1`);
+  $("#prom").textContent = lines.join("\n");
+}
+
+// ---------- gate ----------
+function renderGate(){
+  const reg = D.registry, prod = D.production;
+  const st = [
+    ["01","Data", `${fmt(D.data.n_train + D.data.n_valid + D.data.n_test)} rows<br>md5 ${reg.versions[prod].data_md5.slice(0,8)}…`],
+    ["02","Train", `LightGBM<br>${D.n_trees} trees · ${reg.versions[prod].n_features} features`],
+    ["03","Evaluate", `hold-out ${fmt(D.data.n_test)}<br>AUC ${D.metrics.auc.toFixed(3)} · ECE ${D.metrics.ece.toFixed(3)}`],
+    ["04","Gate", `${g1.checks.length} checks<br>fairness · parity · latency`],
+    ["05","Register", Object.entries(reg.versions).map(([v,i]) => `${v} ${i.status}`).join("<br>")],
+    ["06","Serve", "FastAPI in Docker<br>image on GHCR"],
+  ];
+  $("#track").innerHTML = st.map(([n,h,p]) => `<div class="st ok"><div class="node">${n}</div><h4>${h}</h4><p>${p}</p></div>`).join("");
+  const fmtv = (c) => {
+    if (c.check.startsWith("export")) return `${c.value === 0 ? "0" : c.value.toExponential(1)} <small>≤ ${c.threshold.toExponential(0)}</small>`;
+    const cmp = c.check.includes("ratio") || c.check.includes("AUC") && !c.check.includes("gap") ? "≥" : "≤";
+    return `${typeof c.value === "number" ? +c.value.toFixed(4) : c.value} <small>${cmp} ${c.threshold}</small>`;
+  };
+  $("#versions").innerHTML = Object.entries(reg.versions).map(([v, info]) => {
+    const g = D.gates[v];
+    return `<div class="ver"><h3>${v} <span class="chip ${info.status === "production" ? "prod" : "rej"}">${info.status}</span></h3>
+      <div class="sub">${esc(info.name)} · ${info.n_features} features · AUC ${info.metrics.auc.toFixed(3)}</div>
+      ${g.checks.map(c => `<div class="chk ${c.passed ? "" : "fail"}" title="${esc(c.rule)}"><i class="lamp ${c.passed ? "on" : "bad"}"></i><span>${esc(c.check)}</span><span class="val">${fmtv(c)}</span></div>`).join("")}</div>`;
+  }).join("");
+}
+
+// ---------- drift ----------
+const REF = D.reference.fields;
+const HOLD_PD = D.calibration.reduce((a,c)=>a+c.mean_pd*c.n,0)/D.calibration.reduce((a,c)=>a+c.n,0);
+const FIELDS_ORDER = Object.keys(REF);
+let drift = null, selField = null;
+const psiX = (v) => Math.sqrt(Math.min(v, 1));
+const SCEN = [
+  {id:"kaggle", t:"Kaggle test file", s:`${fmt(D.drift.n)} real applicants`},
+  {id:"replay", t:"Replay sample", s:"400 real applicants, live"},
+  {id:"income", t:"Income inflation", s:"declared income +40%"},
+  {id:"outage", t:"Bureau feed outage", s:"scores 1 and 3 stop arriving"},
+  {id:"revolving", t:"Revolving campaign", s:"60% of loans become revolving"},
+  {id:"younger", t:"Younger applicants", s:"everyone 10 years younger"},
+];
+function scenarioRows(id){
+  const rows = D.samples.map(r => ({...r}));
+  let k = 0;
+  for (const r of rows){
+    k++;
+    if (id === "income") r.income_total *= 1.4;
+    if (id === "outage"){ r.ext_source_1 = null; r.ext_source_3 = null; }
+    if (id === "revolving" && (k * 7919) % 10 < 6) r.contract_type = "Revolving loans";
+    if (id === "younger"){ r.age_years = Math.max(18, r.age_years - 10); if (r.years_employed !== null) r.years_employed = Math.min(r.years_employed, Math.max(0, r.age_years - 18)); }
+  }
+  return rows;
+}
+function computeDrift(id){
+  if (id === "kaggle"){
+    const byF = Object.fromEntries(D.drift_fields.map(f => [f.field, f]));
+    return {n: D.drift.n, rows: FIELDS_ORDER.map(f => ({field:f, psi: byF[f].psi, status: byF[f].status, actual: byF[f].actual})), mix: D.drift.decision_mix, meanPd: D.drift.mean_pd, live:false};
+  }
+  const rows = scenarioRows(id);
+  const pds = MODEL ? rows.map(r => score(MODEL, r, false)._p) : null;
+  const out = [];
+  for (const f of FIELDS_ORDER){
+    if (f === "probability_of_default" && !pds) continue;
+    const vals = f === "probability_of_default" ? pds : rows.map(r => r[f]);
+    const counts = binCounts(REF[f], vals), tot = counts.reduce((a,b)=>a+b,0);
+    const v = psi(REF[f].expected, counts);
+    out.push({field:f, psi:v, status: v > 0.25 ? "major" : v > 0.1 ? "moderate" : "stable", actual: counts.map(c => c/tot)});
+  }
+  const mix = {approve:0, refer:0, decline:0};
+  if (pds) for (const p of pds) mix[decide(D.policy, p)] += 1/pds.length;
+  return {n: rows.length, rows: out, mix, meanPd: pds ? pds.reduce((a,b)=>a+b,0)/pds.length : null, live:true};
+}
+function renderDrift(id){
+  drift = computeDrift(id);
+  $$("#scen button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  const sorted = drift.rows.slice().sort((a,b) => b.psi - a.psi);
+  const nMaj = sorted.filter(r => r.status === "major").length, nMod = sorted.filter(r => r.status === "moderate").length;
+  const overall = nMaj ? "major" : nMod ? "moderate" : "stable";
+  $("#dsum").innerHTML = `
+    <div class="ctr"><div class="v" style="color:${overall === "major" ? "var(--red)" : overall === "moderate" ? "var(--orange)" : "var(--green)"}">${overall}</div><div class="k">overall status</div></div>
+    <div class="ctr"><div class="v">${nMaj} / ${nMod}</div><div class="k">fields major / moderate</div></div>
+    <div class="ctr"><div class="v">${drift.meanPd === null ? "–" : pct(drift.meanPd, 2)}</div><div class="k">mean PD (hold-out ${pct(HOLD_PD, 2)})</div></div>
+    <div class="ctr"><div class="v">${fmt(drift.n)}</div><div class="k">${drift.live ? "requests, scored live" : "requests, precomputed"}</div></div>`;
+  $("#dnote").textContent = drift.live ? "PSI on 400 requests is noisier than on the full file (some fields read 0.1+ by chance); the API's own monitor uses a 2,000-request window." : "Precomputed by the training pipeline on all of Kaggle's test applicants that pass the contract.";
+  const z1 = psiX(0.1)*100 + "%", z2 = psiX(0.25)*100 + "%";
+  $("#mscale").innerHTML = `<span>field</span><div>${[0,0.1,0.25,0.5,1].map(v => `<span style="left:${psiX(v)*100}%">${v === 1 ? "1+" : v}</span>`).join("")}</div><span style="text-align:right">PSI</span><span></span>`;
+  $("#meters").innerHTML = sorted.map(r => `<button type="button" class="mrow ${r.field === selField ? "sel" : ""}" data-f="${r.field}" style="--z1:${z1};--z2:${z2}">
+    <span class="f">${r.field}</span><span class="trk"><i class="${r.status}" style="width:${Math.max(psiX(r.psi)*100, 0.8)}%"></i></span>
+    <span class="p">${r.psi.toFixed(3)}</span><i class="lamp ${r.status === "major" ? "bad" : r.status === "moderate" ? "warn" : "on"}"></i></button>`).join("");
+  $$("#meters .mrow").forEach(b => b.addEventListener("click", () => { selField = b.dataset.f; $$("#meters .mrow").forEach(x => x.classList.toggle("sel", x === b)); renderDetail(); }));
+  if (!selField || !drift.rows.some(r => r.field === selField)) selField = sorted[0].field;
+  $$("#meters .mrow").forEach(x => x.classList.toggle("sel", x.dataset.f === selField));
+  renderDetail();
+}
+function binLabels(spec){
+  if (spec.type !== "numeric") return spec.categories.map(String).concat(["missing"]);
+  const e = spec.edges, f = (x) => Math.abs(x) >= 1000 ? fmt(x/1000, 0) + "k" : Math.abs(x) < 1 ? x.toFixed(2) : (+x.toFixed(1)).toString();
+  const labs = []; for (let i = 0; i <= e.length; i++) labs.push(i === 0 ? `≤${f(e[0])}` : i === e.length ? `>${f(e[i-1])}` : `≤${f(e[i])}`);
+  return labs.concat(["missing"]);
+}
+function renderDetail(){
+  const r = drift.rows.find(x => x.field === selField), spec = REF[selField];
+  const labs = binLabels(spec), exp = spec.expected, act = r.actual;
+  const keep = exp.map((e,i) => e > 0.0005 || act[i] > 0.0005 ? i : -1).filter(i => i >= 0);
+  const W = 520, H = 230, pad = {l:36, r:8, t:10, b:62}, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const mx = Math.max(...keep.map(i => Math.max(exp[i], act[i])), 0.05);
+  const bw = iw / keep.length;
+  let h = "";
+  for (const t of [0, mx/2, mx]){ const y = pad.t + ih - t/mx*ih; h += `<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="#36423c"/><text x="${pad.l-5}" y="${y+4}" text-anchor="end">${Math.round(t*100)}%</text>`; }
+  keep.forEach((i, k) => {
+    const x = pad.l + k*bw, w = Math.max((bw - 6)/2, 1.5);
+    const he = exp[i]/mx*ih, ha = act[i]/mx*ih;
+    h += `<rect x="${x+2}" y="${pad.t+ih-he}" width="${w}" height="${he}" rx="1.5" fill="#76827b"><title>training ${pct(exp[i])}</title></rect>`;
+    h += `<rect x="${x+2+w+2}" y="${pad.t+ih-ha}" width="${w}" height="${ha}" rx="1.5" fill="${r.status === "major" ? "#ff6a5a" : r.status === "moderate" ? "#f59a3c" : "#ffc25c"}"><title>traffic ${pct(act[i])}</title></rect>`;
+    const lab = labs[i].length > 14 ? labs[i].slice(0,13) + "…" : labs[i];
+    h += `<text transform="translate(${x + bw/2 + 3},${pad.t+ih+10}) rotate(40)" font-size="10">${esc(lab)}</text>`;
+  });
+  const meaning = {
+    stable: "Traffic looks like the training data here.",
+    moderate: "Worth a look: the mix has shifted, but not enough to distrust the model on its own.",
+    major: "Act: the model is seeing a population it was not trained on. Retrain on recent data, or check the upstream feed.",
+  }[r.status];
+  $("#detail").innerHTML = `<div class="engr">selected field</div><h3>${selField}</h3>
+    <div class="legend"><span><i style="background:#76827b"></i>training data</span><span><i style="background:${r.status === "major" ? "#ff6a5a" : r.status === "moderate" ? "#f59a3c" : "#ffc25c"}"></i>incoming traffic</span><span class="mono">PSI ${r.psi.toFixed(3)} · ${r.status}</span></div>
+    <svg class="histo chart" viewBox="0 0 ${W} ${H}">${h}</svg>
+    <p class="note" style="margin-top:4px">${meaning}</p>
+    <div class="engr" style="margin-top:14px">decision mix for this traffic</div>
+    <div class="mix">${["approve","refer","decline"].map(d => `<div class="band ${d}"><div class="v">${pct(drift.mix[d])}</div><div class="k">${d} (hold-out ${pct(D.outcomes.bands.find(b=>b.decision===d).share)})</div></div>`).join("")}</div>`;
+}
+function initDrift(){
+  $("#scen").innerHTML = SCEN.map(s => `<button type="button" data-id="${s.id}">${s.t}<small>${s.s}</small></button>`).join("");
+  $$("#scen button").forEach(b => b.addEventListener("click", () => { selField = null; renderDrift(b.dataset.id); }));
+  renderDrift("kaggle");
+}
+
+// ---------- fairness ----------
+function renderFair(){
+  const F = D.fairness, w = F.groups.find(g => g.group === "women"), m = F.groups.find(g => g.group === "men");
+  const rows = [
+    ["applicants in hold-out", "n", (v) => fmt(v), null],
+    ["actual default rate", "default_rate", (v) => pct(v), 0.12],
+    ["mean predicted PD", "mean_pd", (v) => pct(v), 0.12],
+    ["ROC AUC", "auc", (v) => v.toFixed(3), 1],
+    ["approval rate (not declined)", "approval_rate", (v) => pct(v), 1],
+    ["default rate among approved", "default_rate_if_approved", (v) => pct(v), 0.12],
+    ["defaulters declined", "defaulters_declined", (v) => pct(v), 1],
+    ["good payers declined", "good_payers_declined", (v) => pct(v), 0.5],
+  ];
+  $("#fair").innerHTML = `<div class="fairhead"><span>metric</span><span class="v">women · men</span><span></span></div>` + rows.map(([lab, k, f, scale]) => `
+    <div class="row"><span>${lab}</span><span class="v">${f(w[k])}<br><span style="color:var(--amber)">${f(m[k])}</span></span>
+    <span class="pair">${scale ? `<i class="w" style="width:${Math.min(w[k]/scale,1)*100}%"></i><i class="m" style="width:${Math.min(m[k]/scale,1)*100}%"></i>` : ""}</span></div>`).join("") +
+    `<div class="legend" style="margin-top:10px"><span><i style="background:var(--cyan)"></i>women</span><span><i style="background:var(--amber)"></i>men</span></div>`;
+  $("#fairText").innerHTML = `
+    <p class="callout"><b>The model ranks risk equally well for both groups</b>: AUC ${w.auc.toFixed(3)} for women and ${m.auc.toFixed(3)} for men, a gap of ${F.auc_gap.toFixed(4)}. Its predictions are also calibrated within each group (largest gap between mean PD and actual default rate: ${pct(F.calibration_gap)}).</p>
+    <p class="callout"><b>Approval rates differ</b> (${pct(w.approval_rate)} vs ${pct(m.approval_rate)}, ratio ${F.approval_ratio.toFixed(2)}), because men in this data default more often (${pct(m.default_rate)} vs ${pct(w.default_rate)}). The ratio passes the four-fifths rule the gate checks.</p>
+    <p class="callout"><b>Not everything is equal.</b> Among people who would have repaid, ${pct(m.good_payers_declined)} of men are declined against ${pct(w.good_payers_declined)} of women. A lender would have to decide whether that is acceptable. One option is group-specific cut-offs, which raise their own legal questions. The gate reports this number rather than hiding it.</p>`;
+}
+
+// ---------- model card charts ----------
+function renderCard(){
+  // ladder (dot plot, AUC axis 0.70–0.78)
+  const B = D.baselines, W = 560, H = 250, l = 222, r = 40, t = 14, rowH = (H - t - 34)/B.length;
+  const lo = 0.70, hi = 0.78, x = (v) => l + (v - lo)/(hi - lo)*(W - l - r);
+  let h = "";
+  for (let v = lo; v <= hi + 1e-9; v += 0.02){ h += `<line x1="${x(v)}" x2="${x(v)}" y1="${t}" y2="${H-30}" stroke="#36423c"/><text x="${x(v)}" y="${H-14}" text-anchor="middle">${v.toFixed(2)}</text>`; }
+  const SHORT = (m) => m.startsWith("Average") ? "Bureau-score average, untrained" : m.startsWith("Logistic") ? "Logistic regression" :
+    m.includes("without") ? "LightGBM, no bureau scores" : m.includes("leaves out") ? "LightGBM + 4 extra columns" : "This model (API contract)";
+  B.forEach((b, i) => {
+    const y = t + i*rowH + rowH/2, me = i === B.length - 1;
+    h += `<text x="${l-12}" y="${y+4}" text-anchor="end" style="fill:${me ? "#ebe6d9" : "#a3ada6"}">${esc(SHORT(b.model))}</text>
+      <line x1="${x(lo)}" x2="${x(Math.max(b.auc, lo))}" y1="${y}" y2="${y}" stroke="${me ? "#ffc25c" : "#56615b"}" stroke-width="2"/>
+      <circle cx="${x(Math.max(b.auc, lo))}" cy="${y}" r="6" fill="${me ? "#ffc25c" : "#a3ada6"}" stroke="#212a26" stroke-width="2"/>
+      <text x="${x(Math.max(b.auc, lo)) + 11}" y="${y+4}" style="fill:${me ? "#ffc25c" : "#a3ada6"}">${b.auc.toFixed(3)}</text>`;
+  });
+  $("#ladder").innerHTML = h;
+  const extra = B.find(b => b.model.includes("leaves out")), me = B[B.length - 1], nob = B.find(b => b.model.includes("without"));
+  $("#ladderNote").innerHTML = `Asking clients for 4 more application columns would change AUC by ${(extra.auc - me.auc >= 0 ? "+" : "") + (extra.auc - me.auc).toFixed(3)}, so the API leaves them out. The bureau scores matter most: without them AUC drops to ${nob.auc.toFixed(3)}. The axis starts at 0.70.`;
+  // calibration
+  const C = D.calibration, cmax = Math.ceil(Math.max(...C.map(c => Math.max(c.mean_pd, c.default_rate)))*20)/20;
+  const cx = (v) => 50 + v/cmax*(W - 70), cy = (v) => H - 34 - v/cmax*(H - 50);
+  let c = "";
+  for (let v = 0; v <= cmax + 1e-9; v += 0.05){ c += `<line x1="${cx(0)}" x2="${cx(cmax)}" y1="${cy(v)}" y2="${cy(v)}" stroke="#36423c"/><text x="${cx(0)-8}" y="${cy(v)+4}" text-anchor="end">${Math.round(v*100)}%</text><text x="${cx(v)}" y="${H-16}" text-anchor="middle">${Math.round(v*100)}%</text>`; }
+  c += `<line x1="${cx(0)}" y1="${cy(0)}" x2="${cx(cmax)}" y2="${cy(cmax)}" stroke="#76827b" stroke-dasharray="4 4"/>`;
+  c += `<text x="${cx(cmax*0.97)}" y="${cy(cmax*0.62)}" text-anchor="end">dashed line: perfect calibration</text>`;
+  c += `<polyline fill="none" stroke="#ffc25c" stroke-width="2" points="${C.map(p => `${cx(p.mean_pd)},${cy(p.default_rate)}`).join(" ")}"/>`;
+  c += C.map(p => `<circle cx="${cx(p.mean_pd)}" cy="${cy(p.default_rate)}" r="5" fill="#ffc25c" stroke="#212a26" stroke-width="2"><title>decile ${p.bin}: predicted ${pct(p.mean_pd)}, observed ${pct(p.default_rate)}</title></circle>`).join("");
+  c += `<text x="${cx(cmax/2)}" y="${H-1}" text-anchor="middle">predicted PD</text>`;
+  $("#calib").innerHTML = c;
+  $("#calibNote").innerHTML = `Expected calibration error ${D.metrics.ece.toFixed(4)}: when the model says 20%, about 20% default. The decisions use PD cut-offs, so this matters as much as AUC. Brier score ${D.metrics.brier.toFixed(4)}.`;
+  // policy bands
+  const O = D.outcomes, P = D.policy;
+  const rng = {approve:`PD under ${pct(P.refer_pd,0)}`, refer:`PD ${pct(P.refer_pd,0)}–${pct(P.decline_pd)}`, decline:`PD ${pct(P.decline_pd)} or more`};
+  $("#bands").innerHTML = O.bands.map(b => `<div class="band ${b.decision}"><div class="engr">${b.decision}</div><div class="v">${pct(b.share)}</div><div class="k">of applicants · ${rng[b.decision]}<br>default rate ${pct(b.default_rate)}</div></div>`).join("");
+  const gain = O.profit_policy / O.profit_approve_all - 1;
+  $("#policyText").innerHTML = `Declining the top band turns away <b>${pct(O.bands.find(b=>b.decision==="decline").share)}</b> of applicants and <b>${pct(O.share_of_defaults_declined)}</b> of the people who defaulted. Defaults among the loans that remain fall from ${pct(O.base_default_rate)} to <b>${pct(O.default_rate_if_not_declined)}</b>, and expected profit rises <b>${pct(gain)}</b> compared with approving everyone (12% margin, 60% loss given default). The decline line sits at the break-even PD, ${pct(P.decline_pd)}.`;
+  // importance
+  const I = D.importance;
+  const IW = 560, IH = 300, il = 214, imax = I[0][1];
+  let ih = "";
+  I.forEach(([f, v], i) => {
+    const y = 8 + i*24, w = v/imax*(IW - il - 60);
+    ih += `<text x="${il-10}" y="${y+12}" text-anchor="end">${esc(MODEL_LABELS[f] || f)}</text><rect x="${il}" y="${y+2}" width="${w}" height="14" rx="2" fill="${f.startsWith("ext") ? "#ffc25c" : "#7cd6cf"}"/><text x="${il + w + 6}" y="${y+13}">${pct(v/TOTAL_GAIN)}</text>`;
+  });
+  $("#imp").innerHTML = ih;
+}
+const MODEL_LABELS = {ext_weighted:"weighted bureau score", ext_mean:"average bureau score", credit_term:"loan term (amount ÷ repayment)", goods_to_credit:"goods price vs loan", occupation:"occupation", ext_min:"lowest bureau score", ext_source_3:"bureau score 3", age_years:"age", ext_source_1:"bureau score 1", years_employed:"years employed", ext_source_2:"bureau score 2", annuity:"yearly repayment", credit_amount:"loan amount", days_since_phone_change:"days since phone changed", years_since_id_change:"years since ID reissued", education:"education", goods_price:"goods price", employed_share_of_life:"years employed vs age", annuity_to_income:"repayment vs income", region_population_relative:"region population", income_type:"income type"};
+const TOTAL_GAIN = D.importance_total || D.importance.reduce((a, [, v]) => a + v, 0);
+
+// ---------- latency ----------
+function renderLat(){
+  const L = D.latency, hist = L.histogram_ms, W = 560, H = 220, l = 40, b = 34;
+  const n = Math.min(hist.length, 24), mx = Math.max(...hist.slice(0, n));
+  const bw = (W - l - 10)/n;
+  let h = "";
+  for (const t of [0, mx/2, mx]){ const y = H - b - t/mx*(H - b - 12); h += `<line x1="${l}" x2="${W-10}" y1="${y}" y2="${y}" stroke="#36423c"/><text x="${l-6}" y="${y+4}" text-anchor="end">${Math.round(t)}</text>`; }
+  for (let i = 0; i < n; i++){
+    const hh = hist[i]/mx*(H - b - 12), x = l + i*bw;
+    h += `<rect x="${x+1}" y="${H-b-hh}" width="${bw-2}" height="${hh}" rx="1.5" fill="${(i+1)*0.5 <= L.p95_ms ? "#7cd6cf" : "#56615b"}"><title>${i*0.5}–${(i+1)*0.5} ms: ${hist[i]} requests</title></rect>`;
+    if (i % 2 === 0) h += `<text x="${x}" y="${H-b+14}">${i*0.5}</text>`;
+  }
+  const xp = l + L.p95_ms/0.5*bw;
+  h += `<line x1="${xp}" x2="${xp}" y1="8" y2="${H-b}" stroke="#ffc25c" stroke-dasharray="3 3"/><text x="${xp+5}" y="18" style="fill:#ffc25c">p95 ${L.p95_ms} ms</text>`;
+  h += `<text x="${(W+l)/2}" y="${H-2}" text-anchor="middle">milliseconds per request (${L.n_requests} requests)</text>`;
+  $("#lat").innerHTML = h;
+  $("#latWhere").textContent = "measured in the training run, through the full API stack";
+  $("#latStats").innerHTML = `<div class="band approve"><div class="v">${L.p50_ms}</div><div class="k">p50 ms</div></div><div class="band refer"><div class="v">${L.explain_mean_ms}</div><div class="k">ms with reason codes</div></div><div class="band decline" style="border-top-color:var(--cyan)"><div class="v">${fmt(L.batch_rows_per_second)}</div><div class="k">rows/s in batches of 1,000</div></div>`;
+}
+
+// ---------- boot ----------
+buildForm(); syncForm(); drawGauge(); renderGate(); renderFair(); renderLat(); renderProm();
+try { renderCard(); } catch (e) { console.error(e); }
+initDrift();
+fetch("assets/model.json").then(r => r.json()).then(m => {
+  MODEL = m;
+  $("#lastMs").textContent = `model ${m.version} · ${m.trees.length} trees loaded`;
+  run(); renderDrift($("#scen button.on").dataset.id);
+  tick(); timer = setInterval(tick, reduced ? 1600 : 1250);
+}).catch(e => { $("#rBody").textContent = "could not load assets/model.json: " + e; });
+})();
+</script>
+</body>
+</html>

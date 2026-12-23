@@ -1,0 +1,7145 @@
+{
+ "model_version": "v1",
+ "cases": [
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 315000.0,
+    "credit_amount": 900000.0,
+    "annuity": 45954.0,
+    "goods_price": 900000.0,
+    "age_years": 55.09,
+    "years_employed": 2.4,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Widow",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.006296,
+    "region_rating": 3,
+    "years_since_id_change": 5.78,
+    "years_since_registration_change": 13.85,
+    "days_since_phone_change": 1011.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.657971,
+    "ext_source_3": 0.313917,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.109318,
+    "score": 548,
+    "decision": "refer",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1992
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1638
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1622
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.135
+     }
+    ]
+   },
+   "raw": -2.097730641085457,
+   "contributions": [
+    0.07307436491767637,
+    0.009147130560757003,
+    0.06621190687951897,
+    0.16224901461328048,
+    -0.0322778221779506,
+    -0.003217174900716867,
+    0.0028456007779158843,
+    0.024593973432151906,
+    0.08191352361580177,
+    -0.06631291514429148,
+    -0.01832553237788434,
+    0.00637626063784475,
+    -0.031075471812414285,
+    0.13495968400053981,
+    -0.1992255055206474,
+    0.02419700683901369,
+    -0.08338698507059437,
+    0.08483916885644853,
+    -1.3895974248239076e-05,
+    0.06917788191256811,
+    0.08941892927168966,
+    0.002683707781663554,
+    -0.0074340494192220415,
+    -0.0003008723811866422,
+    -0.0014023951020200915,
+    -0.030365767756995902,
+    0.11074399896189314,
+    0.015176522585590097,
+    0.0036987593247315006,
+    0.04865542179711403,
+    -0.045409179753279,
+    0.023376677198674558,
+    0.02729125021143917,
+    0.053094033154420864,
+    -0.014015456549666223,
+    -0.002937053297429492,
+    0.16379191065177048,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 103500.0,
+    "credit_amount": 539100.0,
+    "annuity": 22968.0,
+    "goods_price": 450000.0,
+    "age_years": 29.23,
+    "years_employed": 7.04,
+    "income_type": "Commercial associate",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "Office apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 2,
+    "family_members": 4,
+    "region_population_relative": 0.04622,
+    "region_rating": 1,
+    "years_since_id_change": 6.36,
+    "years_since_registration_change": 2.49,
+    "days_since_phone_change": 346.0,
+    "ext_source_1": 0.548397,
+    "ext_source_2": 0.607739,
+    "ext_source_3": 0.591977,
+    "bureau_enquiries_last_year": 3.0
+   },
+   "response": {
+    "probability_of_default": 0.01837,
+    "score": 602,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2488
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.167
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1615
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1611
+     }
+    ]
+   },
+   "raw": -3.9784696361944714,
+   "contributions": [
+    -0.16154486780433666,
+    0.037580043998330676,
+    -0.037863597436904636,
+    -0.1468579005846793,
+    -0.005799166669982695,
+    -0.2487540228695439,
+    -0.04195389690769775,
+    -0.008879481486734609,
+    -0.019358136640625127,
+    0.08071664215589601,
+    -0.0019679360208820448,
+    0.0064307387280465155,
+    0.02358175596072577,
+    -0.12291254661822809,
+    0.07569951297555379,
+    -0.04774522454891281,
+    -0.07493994269059992,
+    -0.02426313776986602,
+    3.6688653378792144e-06,
+    -0.037373733218091704,
+    0.06234470594627547,
+    0.0005313013935225445,
+    0.0009898673522305572,
+    -0.005280601775191942,
+    -0.0074415531825220834,
+    -0.036628508564473986,
+    -0.16697391407663767,
+    0.0038318939222752764,
+    -0.009227986452051135,
+    -0.00951161777630141,
+    -0.015471724807893418,
+    0.019074763014051,
+    -0.018736228608045677,
+    -0.16114549243530404,
+    -0.0318609976719,
+    -0.01644473431495858,
+    0.009229712255067371,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 284427.0,
+    "annuity": 14652.0,
+    "goods_price": 216000.0,
+    "age_years": 35.2,
+    "years_employed": 8.62,
+    "income_type": "State servant",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "With parents",
+    "occupation": "Medicine staff",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 28.0,
+    "children": 2,
+    "family_members": 4,
+    "region_population_relative": 0.00702,
+    "region_rating": 2,
+    "years_since_id_change": 11.76,
+    "years_since_registration_change": 8.79,
+    "days_since_phone_change": 2065.0,
+    "ext_source_1": 0.331493,
+    "ext_source_2": 0.641651,
+    "ext_source_3": 0.495666,
+    "bureau_enquiries_last_year": 5.0
+   },
+   "response": {
+    "probability_of_default": 0.037401,
+    "score": 581,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1898
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1867
+     },
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1349
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1065
+     }
+    ]
+   },
+   "raw": -3.247942438209262,
+   "contributions": [
+    -0.003740640668328969,
+    0.03394811418851657,
+    -0.03293952283725597,
+    0.1866885539040585,
+    -0.037300176856005555,
+    -0.1897588664678858,
+    -0.026190437480691317,
+    -0.030937532579287705,
+    -0.10650669044283062,
+    0.021875298546340228,
+    -0.012249276053103168,
+    -0.0007249915478399136,
+    -0.04580567449686458,
+    0.082089171581926,
+    0.13489783416987552,
+    -0.04326710772968564,
+    0.0072788995853565455,
+    -0.02899472172021594,
+    1.4734429625561733e-05,
+    -0.03406564528628366,
+    0.012535793147664367,
+    -0.003026544527407386,
+    0.0050781698155004185,
+    -0.026741185098502148,
+    -0.009500337158981534,
+    -0.06407340484876878,
+    -0.01097720516033721,
+    -0.05379576960881544,
+    0.0064297369874400925,
+    -0.06420173740938133,
+    0.01012203665608208,
+    0.010896925782459314,
+    -0.07960143592181328,
+    0.054440939335664636,
+    -0.030281051345736134,
+    0.05406733096144189,
+    -0.09407873022577323,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 157500.0,
+    "credit_amount": 152820.0,
+    "annuity": 12073.5,
+    "goods_price": 135000.0,
+    "age_years": 28.31,
+    "years_employed": 1.25,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.035792,
+    "region_rating": 2,
+    "years_since_id_change": 5.38,
+    "years_since_registration_change": 12.01,
+    "days_since_phone_change": 384.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.458961,
+    "ext_source_3": 0.137654,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.217855,
+    "score": 524,
+    "decision": "decline",
+    "risk_band": "F",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.6162
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.4382
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2603
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2327
+     }
+    ]
+   },
+   "raw": -1.2782112366699394,
+   "contributions": [
+    0.14061911865578045,
+    0.02650829314803482,
+    0.2222424420394074,
+    0.26031502557477776,
+    -0.010734230481540643,
+    0.6162277484337361,
+    0.004635944143368074,
+    -0.06629520504988676,
+    -0.23269465536878597,
+    0.036499425875709576,
+    -0.0033564743561130214,
+    -0.028037890648049024,
+    -0.004545730409320789,
+    0.43822372513182245,
+    -0.04606891129165327,
+    -0.009910553657731129,
+    0.010799935673538763,
+    0.09515586526351523,
+    1.2311711257236076e-05,
+    0.04721997359437484,
+    0.07090285741455218,
+    0.0038020877645439256,
+    0.0030596753561683474,
+    0.0002605774138607388,
+    -0.0006045348988858817,
+    -0.03152034838557832,
+    -0.002233886443596017,
+    0.010442396396166743,
+    0.0014373624087998175,
+    0.015475279032962775,
+    -0.04246100761162069,
+    0.012618195579520486,
+    0.015918987431411992,
+    0.07879433059917222,
+    -0.030880730143374432,
+    -0.0025591941176399164,
+    -0.03793215061921972,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 315000.0,
+    "credit_amount": 781920.0,
+    "annuity": 33259.5,
+    "goods_price": 675000.0,
+    "age_years": 49.0,
+    "years_employed": 6.97,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Single / not married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.072508,
+    "region_rating": 1,
+    "years_since_id_change": 2.96,
+    "years_since_registration_change": 26.99,
+    "days_since_phone_change": 2489.0,
+    "ext_source_1": 0.880398,
+    "ext_source_2": 0.742217,
+    "ext_source_3": 0.558507,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.016971,
+    "score": 604,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4694
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4241
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1636
+     },
+     {
+      "feature": "ext_source_2",
+      "label": "external score 2",
+      "fields": [
+       "ext_source_2"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1425
+     }
+    ]
+   },
+   "raw": -4.059142220571463,
+   "contributions": [
+    -0.16357668031690406,
+    -0.1425322162950489,
+    -0.028289733610588584,
+    -0.4693901725552375,
+    -0.02188781161894298,
+    -0.42408347707824406,
+    -0.038468410456774245,
+    0.01457594824013895,
+    0.06752526005276703,
+    0.05972192419711422,
+    -0.00552586374310738,
+    0.00045787241927474975,
+    -0.049005363800151226,
+    -0.0676089535735614,
+    0.07940776111654708,
+    0.08847487348697665,
+    0.01764940451254703,
+    -0.011501459395402806,
+    -1.1673639342794088e-05,
+    -0.02059450658276568,
+    0.04904104310802281,
+    0.00020427004384539546,
+    0.0024166638652870494,
+    0.000932235149322685,
+    0.003950477812137588,
+    -0.023899605421034028,
+    -0.13865896462405858,
+    0.10966955449119879,
+    -0.0066117732926703,
+    -0.03272563814814262,
+    -0.04917395563947008,
+    0.023373253927056938,
+    0.007787107728176266,
+    -0.11530421505873019,
+    0.07869514452951365,
+    -0.00612650698836329,
+    -0.008500741583421415,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 270000.0,
+    "credit_amount": 407520.0,
+    "annuity": 26172.0,
+    "goods_price": 360000.0,
+    "age_years": 36.48,
+    "years_employed": 6.66,
+    "income_type": "Commercial associate",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 13.0,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.011657,
+    "region_rating": 1,
+    "years_since_id_change": 4.73,
+    "years_since_registration_change": 20.1,
+    "days_since_phone_change": 439.0,
+    "ext_source_1": 0.20802,
+    "ext_source_2": 0.459684,
+    "ext_source_3": null,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.085654,
+    "score": 555,
+    "decision": "approve",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.5153
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2029
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1609
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1216
+     }
+    ]
+   },
+   "raw": -2.3678933321842104,
+   "contributions": [
+    0.12155269232330829,
+    0.020139466541447607,
+    -0.06937101975717345,
+    0.2029083965439688,
+    -0.014541013421414065,
+    0.515278060535878,
+    0.0013612663609490817,
+    -0.00041988811321079213,
+    0.04737545778200504,
+    0.10579883543100387,
+    -0.004109264151289152,
+    -0.01942621882387339,
+    -0.034097887804799325,
+    -0.0699195080154332,
+    0.003850430643125696,
+    0.008166102284189198,
+    0.07461218134292408,
+    -0.008857782080840948,
+    1.2606732180688962e-05,
+    -0.03614471868155699,
+    -0.05175165432130214,
+    -0.012702267195066968,
+    0.002041148868345096,
+    -0.0007951923105347072,
+    -0.006240248669241202,
+    -0.007025056184646779,
+    -0.10922073299797169,
+    0.036952072661570606,
+    -0.007915161911141451,
+    0.03768155640393897,
+    -0.02188886569557041,
+    0.0163652210399481,
+    -0.037278192048646124,
+    -0.16093477482906893,
+    -0.027851826529511365,
+    -0.004458292263600049,
+    -0.01749197004367725,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 261000.0,
+    "credit_amount": 886500.0,
+    "annuity": 45391.5,
+    "goods_price": 886500.0,
+    "age_years": 40.18,
+    "years_employed": 2.16,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.026392,
+    "region_rating": 2,
+    "years_since_id_change": 8.57,
+    "years_since_registration_change": 2.43,
+    "days_since_phone_change": 1650.0,
+    "ext_source_1": 0.17983,
+    "ext_source_2": 0.639617,
+    "ext_source_3": 0.773896,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.122107,
+    "score": 544,
+    "decision": "refer",
+    "risk_band": "E",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2309
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1661
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.163
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1267
+     }
+    ]
+   },
+   "raw": -1.972630846690522,
+   "contributions": [
+    0.16300843223065126,
+    0.02818318603326428,
+    0.03138072432236182,
+    0.12674764264717672,
+    0.010332421436287298,
+    -0.23094453543341395,
+    -0.038488037631930434,
+    0.025725563318484315,
+    0.10994710903489643,
+    -0.057878449848256255,
+    0.019855427450893037,
+    0.015842757383397126,
+    0.007214479321769167,
+    0.16608610952593061,
+    -0.12034715928490497,
+    0.019626344895615565,
+    0.11185041431466129,
+    0.10529219105616354,
+    9.552773086441727e-06,
+    0.05971598376503471,
+    0.09016471636564284,
+    0.002918059221196146,
+    0.0025390319724726733,
+    0.00604872303663375,
+    0.003929595968554744,
+    0.046095219340882926,
+    0.006606735426883838,
+    -0.010877423515599212,
+    0.000235763767226037,
+    0.002013695355076578,
+    -0.038550963583172476,
+    0.027647256863130742,
+    0.02333277434487539,
+    0.06169953116321251,
+    -0.028458752632017727,
+    -0.005002642673289112,
+    0.12341496740602093,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 346500.0,
+    "annuity": 27504.0,
+    "goods_price": 346500.0,
+    "age_years": 24.73,
+    "years_employed": 2.71,
+    "income_type": "State servant",
+    "education": "Higher education",
+    "family_status": "Single / not married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.018209,
+    "region_rating": 3,
+    "years_since_id_change": 4.71,
+    "years_since_registration_change": 10.62,
+    "days_since_phone_change": 283.0,
+    "ext_source_1": 0.182178,
+    "ext_source_2": 0.487748,
+    "ext_source_3": 0.7463,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.061182,
+    "score": 566,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.5005
+     },
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3617
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2736
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1969
+     }
+    ]
+   },
+   "raw": -2.7307635585753323,
+   "contributions": [
+    0.04288938209183581,
+    0.02497060490610389,
+    0.003444220937215767,
+    0.19692947566961044,
+    -0.003762299883962249,
+    -0.16152355645776553,
+    -0.01681825143708884,
+    -0.0029639266487220977,
+    0.026083384616161876,
+    0.07924446741678166,
+    0.0015499172656359857,
+    0.014607016235438912,
+    0.01842924282381287,
+    0.5005326820066822,
+    -0.10357096179716511,
+    0.009084981103824432,
+    -0.36165386879214517,
+    0.04971292951573665,
+    3.6688653378792144e-06,
+    0.011188877719923182,
+    0.05554339993836087,
+    0.001037955964169735,
+    0.0017431929000428538,
+    0.000799956445647761,
+    0.0015217055320974615,
+    0.013503259248775011,
+    0.07231104144705054,
+    0.025508153147596694,
+    0.019239890989366164,
+    -0.015851304044032725,
+    -0.030397904330297598,
+    0.014672829904265909,
+    -0.10433418481498409,
+    -0.2735678053471591,
+    0.04127260649033204,
+    -0.00015557897513451862,
+    -0.042441467399264875,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 90000.0,
+    "credit_amount": 274500.0,
+    "annuity": 21370.5,
+    "goods_price": 274500.0,
+    "age_years": 35.17,
+    "years_employed": 6.61,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.028663,
+    "region_rating": 2,
+    "years_since_id_change": 10.58,
+    "years_since_registration_change": 10.58,
+    "days_since_phone_change": 1547.0,
+    "ext_source_1": 0.814259,
+    "ext_source_2": 0.34221,
+    "ext_source_3": 0.4579,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.034435,
+    "score": 583,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.272
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1873
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1184
+     },
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.0963
+     }
+    ]
+   },
+   "raw": -3.333632663914086,
+   "contributions": [
+    -0.2719983245784851,
+    0.01850362832829433,
+    0.004015645282153136,
+    0.06923075356486874,
+    -0.03645339138259065,
+    -0.18734537887720057,
+    -0.022875122107757138,
+    -0.03167727331098595,
+    -0.01563205906528266,
+    0.027826578161747825,
+    -0.0036140299708886086,
+    0.015419671387249314,
+    0.035418337426319765,
+    -0.11841464019378783,
+    -0.09629425944867123,
+    -0.012079218466373642,
+    0.03567869759627219,
+    0.0023178425874359966,
+    3.6688653378792144e-06,
+    -0.010611413955239391,
+    0.03862830924963308,
+    0.0005867111927768219,
+    0.002120288140018435,
+    0.000534978964246606,
+    2.1232315690039786e-05,
+    0.08172764595595043,
+    -8.923046930666366e-05,
+    0.025852051551784633,
+    0.010239022651145483,
+    -0.028380823697796556,
+    -0.04866500623891049,
+    0.011808387544801497,
+    0.013616202242958658,
+    0.06562934680214423,
+    -0.036700144958818556,
+    -0.007346997520007984,
+    -0.025087057653393204,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 292500.0,
+    "credit_amount": 1079581.5,
+    "annuity": 55120.5,
+    "goods_price": 886500.0,
+    "age_years": 32.74,
+    "years_employed": 1.89,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": true,
+    "owns_realty": false,
+    "car_age_years": 1.0,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.010276,
+    "region_rating": 2,
+    "years_since_id_change": 7.87,
+    "years_since_registration_change": 4.04,
+    "days_since_phone_change": 278.0,
+    "ext_source_1": 0.341445,
+    "ext_source_2": 0.151966,
+    "ext_source_3": 0.406617,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.144626,
+    "score": 538,
+    "decision": "refer",
+    "risk_band": "E",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.7128
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2917
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1663
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.14
+     }
+    ]
+   },
+   "raw": -1.7773894182083452,
+   "contributions": [
+    -0.03977954252249686,
+    0.04503208279512966,
+    0.004993139790250715,
+    0.2917003594466969,
+    -0.0008399230326624567,
+    0.7128275172218049,
+    -0.01565618758502973,
+    0.013221961972678636,
+    0.09764386251285692,
+    -0.07420272210043179,
+    -0.034791819969343815,
+    0.0053262365232217435,
+    0.00195918746939863,
+    0.13996301640180336,
+    0.11747178645783174,
+    -0.01167197683764605,
+    0.001137707364717043,
+    0.07049840599137364,
+    1.651411764318603e-05,
+    0.055481870558476414,
+    -0.16629433610570796,
+    -0.005115799833707731,
+    -0.007703417641535119,
+    0.0017948003221284169,
+    -0.006294712739015333,
+    -0.04730978608403295,
+    0.0022949110008064605,
+    -0.02187462085943303,
+    -0.01818313357289091,
+    -0.005055875120262612,
+    -0.03532836623068856,
+    0.01776774248733947,
+    -0.01729243103726123,
+    0.05214094644650076,
+    -0.024666951249433022,
+    -0.005452818086436772,
+    -0.03159975465156379,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 540000.0,
+    "credit_amount": 1030680.0,
+    "annuity": 63184.5,
+    "goods_price": 900000.0,
+    "age_years": 50.52,
+    "years_employed": 3.01,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Managers",
+    "owns_car": true,
+    "owns_realty": false,
+    "car_age_years": 3.0,
+    "children": 2,
+    "family_members": 4,
+    "region_population_relative": 0.035792,
+    "region_rating": 2,
+    "years_since_id_change": 5.38,
+    "years_since_registration_change": 5.52,
+    "days_since_phone_change": 578.0,
+    "ext_source_1": 0.294108,
+    "ext_source_2": 0.40978,
+    "ext_source_3": 0.432962,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.110483,
+    "score": 547,
+    "decision": "refer",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.3339
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2502
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2032
+     },
+     {
+      "feature": "income_total",
+      "label": "income",
+      "fields": [
+       "income_total"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1436
+     }
+    ]
+   },
+   "raw": -2.0858133727041257,
+   "contributions": [
+    0.06048287678097372,
+    0.03973266603831239,
+    0.011864658057364771,
+    0.2502368381805418,
+    -0.020302864389532632,
+    0.3338557500579952,
+    -0.016624988437970084,
+    0.03033059212873831,
+    0.04239908526397738,
+    -0.12078579478676545,
+    0.14360147217627478,
+    -0.017485585665964278,
+    -0.0105062203655273,
+    -0.07971277455783786,
+    0.06220339272892088,
+    -0.0034925210033637222,
+    0.05455623384546637,
+    0.06932944136773339,
+    5.273102199512437e-06,
+    0.06087700117459726,
+    -0.20316461003550904,
+    -0.007218722486262516,
+    -0.007861695996809576,
+    -0.001275484581614074,
+    -0.0055621396810712695,
+    -0.017415836773882504,
+    0.007728710300742896,
+    0.005166386854396433,
+    0.0017124576046512758,
+    0.03179491398971612,
+    -0.033818367778389966,
+    0.015680161726613875,
+    -0.01701573833712104,
+    0.06821899944032332,
+    -0.031788722764282316,
+    -0.004952622377327093,
+    0.06294169832498575,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 220500.0,
+    "credit_amount": 450000.0,
+    "annuity": 23107.5,
+    "goods_price": 450000.0,
+    "age_years": 29.14,
+    "years_employed": 0.33,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Drivers",
+    "owns_car": true,
+    "owns_realty": false,
+    "car_age_years": 27.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.04622,
+    "region_rating": 1,
+    "years_since_id_change": 9.1,
+    "years_since_registration_change": 13.92,
+    "days_since_phone_change": 2070.0,
+    "ext_source_1": 0.461471,
+    "ext_source_2": 0.704561,
+    "ext_source_3": 0.298595,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.049538,
+    "score": 572,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1851
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1832
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1543
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.139
+     }
+    ]
+   },
+   "raw": -2.954197802576788,
+   "contributions": [
+    -0.18511493625842457,
+    -0.0018705844834772396,
+    0.08124312760560738,
+    0.15429727947967295,
+    -0.046213427091295216,
+    0.011289526339384553,
+    -0.02422338524064442,
+    0.002978064355921683,
+    0.002354893113006358,
+    0.11016394980113627,
+    -0.00031511914819294597,
+    -0.014265818988049359,
+    -0.05334721526878319,
+    0.0817529386449204,
+    -0.10933812880488362,
+    0.005876671478950389,
+    -0.0995216847790156,
+    0.05006015070614562,
+    1.2606732180688962e-05,
+    0.08701162206942036,
+    0.004468349739881125,
+    -0.0022170024626378096,
+    -0.01088463456051259,
+    0.001565914148622693,
+    0.0011710473960057438,
+    -0.07070849415221003,
+    -0.18319439257666928,
+    -0.010170517189259563,
+    -0.007342300199561726,
+    -0.05626036384849384,
+    -0.03923779007207847,
+    0.024701992494410675,
+    0.0235825245866858,
+    0.05480529647572175,
+    -0.03466573136476544,
+    -0.002090180375913926,
+    0.13899524094982177,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 157500.0,
+    "credit_amount": 135000.0,
+    "annuity": 8757.0,
+    "goods_price": 135000.0,
+    "age_years": 36.03,
+    "years_employed": 13.99,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Single / not married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 5.0,
+    "children": 2,
+    "family_members": 3,
+    "region_population_relative": 0.030755,
+    "region_rating": 2,
+    "years_since_id_change": 14.2,
+    "years_since_registration_change": 3.91,
+    "days_since_phone_change": 787.0,
+    "ext_source_1": 0.271729,
+    "ext_source_2": 0.678855,
+    "ext_source_3": 0.443615,
+    "bureau_enquiries_last_year": 4.0
+   },
+   "response": {
+    "probability_of_default": 0.022171,
+    "score": 596,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2495
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.174
+     },
+     {
+      "feature": "employed_share_of_life",
+      "label": "years employed vs age",
+      "fields": [
+       "years_employed",
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.169
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1369
+     }
+    ]
+   },
+   "raw": -3.786534093847042,
+   "contributions": [
+    -0.004577423882334662,
+    -0.011219957254553763,
+    0.01496849491292193,
+    0.17404220982396165,
+    -0.03019713499766949,
+    -0.017026780280827252,
+    -0.017448548572579624,
+    -0.0424548711966054,
+    -0.13685786888627394,
+    0.00910154461950424,
+    0.0024863324884490073,
+    -0.02365168080257177,
+    -0.07578389354072843,
+    -0.10215990640603019,
+    -0.11906118887271262,
+    -0.0050008533348478105,
+    0.032046922983258556,
+    -0.11075020616100392,
+    1.4734429625561733e-05,
+    -0.16896354625595086,
+    -0.24953912764456287,
+    -0.0027523603176773806,
+    0.001483160439277526,
+    -0.02025339348180725,
+    -0.00015215086556752278,
+    0.040143167206381766,
+    -0.00347849079874042,
+    -0.11348366224930553,
+    0.0031690063258432233,
+    0.029882061121434468,
+    0.0020770089421081497,
+    0.011556549461159922,
+    0.014477718502290014,
+    -0.13464624416866672,
+    0.06896428520666421,
+    -0.0031487613784785887,
+    0.041208052868998306,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 312768.0,
+    "annuity": 24709.5,
+    "goods_price": 270000.0,
+    "age_years": 32.04,
+    "years_employed": 3.05,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.030755,
+    "region_rating": 2,
+    "years_since_id_change": 4.81,
+    "years_since_registration_change": 1.91,
+    "days_since_phone_change": 341.0,
+    "ext_source_1": 0.218603,
+    "ext_source_2": 0.387437,
+    "ext_source_3": 0.441836,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.172025,
+    "score": 532,
+    "decision": "decline",
+    "risk_band": "E",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.5027
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2686
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2068
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.0811
+     }
+    ]
+   },
+   "raw": -1.5713430665941304,
+   "contributions": [
+    0.012706317716626343,
+    0.00892740990238419,
+    -0.020963596275829124,
+    0.20681025558131694,
+    -0.028471836815912022,
+    0.2685510888765032,
+    -0.029569184406585743,
+    -0.01724517008741789,
+    0.03468479467270247,
+    0.0359033171785455,
+    -0.00535600642482667,
+    0.008748462083144525,
+    0.001241472447044253,
+    0.5027218532893679,
+    0.0328353435941287,
+    -0.0013222032696588754,
+    -0.03994368016136435,
+    0.06835662279410835,
+    9.552773086441727e-06,
+    0.018071213208637943,
+    0.07487776231167105,
+    0.0031358781086547635,
+    -0.004327330030011697,
+    -0.00015095140323916553,
+    -0.0030289310346650732,
+    0.03958871897099814,
+    0.0008808275799092834,
+    0.026462974437109914,
+    -0.0035123358659317405,
+    0.002531871970203113,
+    -0.02736248362610236,
+    0.015099704388044656,
+    -0.02409139613796423,
+    0.0683930082238493,
+    -0.03249663472529963,
+    -0.005556929301922979,
+    0.08106444469398699,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 195750.0,
+    "credit_amount": 450000.0,
+    "annuity": 23107.5,
+    "goods_price": 450000.0,
+    "age_years": 55.29,
+    "years_employed": 29.44,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Widow",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.026392,
+    "region_rating": 2,
+    "years_since_id_change": 10.23,
+    "years_since_registration_change": 21.58,
+    "days_since_phone_change": 391.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.75547,
+    "ext_source_3": 0.440058,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.032961,
+    "score": 585,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2237
+     },
+     {
+      "feature": "years_employed",
+      "label": "years employed",
+      "fields": [
+       "years_employed"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2137
+     },
+     {
+      "feature": "ext_source_2",
+      "label": "external score 2",
+      "fields": [
+       "ext_source_2"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1781
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1551
+     }
+    ]
+   },
+   "raw": -3.3789099295724476,
+   "contributions": [
+    0.06419439442595797,
+    -0.1780983686465475,
+    0.01355413586667506,
+    -0.15508872878310684,
+    -0.026366161110636024,
+    -0.22371838317185194,
+    -0.001050391513881608,
+    0.003594514997301437,
+    0.0036043073528074765,
+    0.14560070353068585,
+    0.007045806085141226,
+    -0.0010021150899254191,
+    -0.05051047246766915,
+    0.07041437963508763,
+    -0.09745157226485952,
+    0.028812402802903758,
+    -0.0874802916159505,
+    -0.21369741658851363,
+    -1.3895974248239076e-05,
+    -0.12467938983421183,
+    0.08437257694250026,
+    0.0011807826746036343,
+    0.000755176531811316,
+    0.001029584090104756,
+    0.0003488140902290187,
+    0.04962912907058808,
+    -0.0009219288495950471,
+    0.024955074275934148,
+    -0.008814185143555002,
+    0.001056867277580385,
+    -0.06438035003983024,
+    0.027855131022541377,
+    0.021007058240951292,
+    0.046848568250561634,
+    -0.017765997603246698,
+    -0.008755307781927105,
+    0.12457291157256067,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 291915.0,
+    "annuity": 23193.0,
+    "goods_price": 252000.0,
+    "age_years": 47.39,
+    "years_employed": 7.93,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "Office apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.010147,
+    "region_rating": 2,
+    "years_since_id_change": 2.34,
+    "years_since_registration_change": 13.12,
+    "days_since_phone_change": 1014.0,
+    "ext_source_1": 0.548286,
+    "ext_source_2": 0.753611,
+    "ext_source_3": 0.269286,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.08404,
+    "score": 556,
+    "decision": "approve",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.5274
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2068
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1476
+     },
+     {
+      "feature": "ext_source_2",
+      "label": "external score 2",
+      "fields": [
+       "ext_source_2"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1306
+     }
+    ]
+   },
+   "raw": -2.3886815688774994,
+   "contributions": [
+    -0.10526896846045476,
+    -0.13064320730459555,
+    0.08834669850252365,
+    0.14761541087410826,
+    -0.03896687265834801,
+    -0.20676510214809415,
+    -0.01211066359186276,
+    -0.0251629448233349,
+    -0.025936394865464382,
+    -0.0034538574297092264,
+    0.0027322329327263864,
+    0.00885685296331645,
+    0.02239136901955824,
+    0.527398047613426,
+    0.06387539243164055,
+    -0.0035674847035414023,
+    0.03154842389150345,
+    -0.043921970465124555,
+    -1.1673639342794088e-05,
+    -0.011953484331212386,
+    0.06272429135540307,
+    0.00031963818077122304,
+    0.003454097370820474,
+    0.003232431146014875,
+    -0.000497922249277919,
+    -0.062467313169738914,
+    -0.002294191169281384,
+    0.05842576676712367,
+    0.007026207531534599,
+    0.032617568358562,
+    0.025984444838135973,
+    0.018172154794657593,
+    0.00930070559660912,
+    0.06195119049826573,
+    -0.013249964074676143,
+    -0.030876425714430392,
+    -0.007958760916289463,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Revolving loans",
+    "income_total": 135000.0,
+    "credit_amount": 135000.0,
+    "annuity": 6750.0,
+    "goods_price": 135000.0,
+    "age_years": 23.14,
+    "years_employed": 0.51,
+    "income_type": "Commercial associate",
+    "education": "Higher education",
+    "family_status": "Single / not married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 2.0,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.035792,
+    "region_rating": 2,
+    "years_since_id_change": 2.07,
+    "years_since_registration_change": 10.41,
+    "days_since_phone_change": 156.0,
+    "ext_source_1": 0.271834,
+    "ext_source_2": 0.569745,
+    "ext_source_3": 0.374021,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.042273,
+    "score": 577,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2801
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2323
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2255
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2213
+     }
+    ]
+   },
+   "raw": -3.1204116446319627,
+   "contributions": [
+    -0.03131420294148406,
+    0.032195887046803394,
+    0.027105217515760758,
+    0.23232566739286595,
+    -0.049642293407482364,
+    0.22552415317721336,
+    -0.01144813419610936,
+    -0.0031719515386895315,
+    -0.06822750597960643,
+    0.04233003289417559,
+    0.00644306980038974,
+    -0.024933771169722417,
+    -0.049627382290859647,
+    0.05133517306652365,
+    -0.11652195329527684,
+    -0.0002984533559746303,
+    -0.2800616802097306,
+    0.0701415484955813,
+    1.2606732180688962e-05,
+    0.08828256677211388,
+    -0.11683152829172885,
+    -0.0022376411613240286,
+    0.00432101776884336,
+    0.0002681051944994614,
+    0.0009494062812676013,
+    -0.019955564458387712,
+    -0.011344149838857365,
+    0.07364474282774726,
+    0.0032230475947636304,
+    -0.015610003956040413,
+    -0.02535378527106173,
+    -0.09197910365443872,
+    -0.012858219242094696,
+    -0.2213406428628779,
+    0.0465376463673041,
+    -0.002118754231977708,
+    -0.030627520376856496,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 337500.0,
+    "credit_amount": 509400.0,
+    "annuity": 40243.5,
+    "goods_price": 450000.0,
+    "age_years": 37.39,
+    "years_employed": 1.22,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Managers",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 2.0,
+    "children": 3,
+    "family_members": 5,
+    "region_population_relative": 0.02461,
+    "region_rating": 2,
+    "years_since_id_change": 3.33,
+    "years_since_registration_change": 1.28,
+    "days_since_phone_change": 2071.0,
+    "ext_source_1": 0.507927,
+    "ext_source_2": 0.636345,
+    "ext_source_3": 0.583238,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.078397,
+    "score": 558,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.6367
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.226
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1999
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1431
+     }
+    ]
+   },
+   "raw": -2.4643280346451943,
+   "contributions": [
+    -0.1301027932313979,
+    0.038652037441820844,
+    -0.05805572644526389,
+    -0.0914009774340542,
+    -0.010006214293806843,
+    -0.2260352327793063,
+    -0.04530795699107829,
+    -0.0018465787548193756,
+    0.1430763743498959,
+    0.12349125101226022,
+    0.0021935567414162224,
+    -0.0085223100515218,
+    -0.05411099776193753,
+    0.6367208110923374,
+    -0.017451744161218963,
+    0.0034916631151267288,
+    0.02455732627063464,
+    0.12353748629762437,
+    1.4734429625561733e-05,
+    0.06581822102187253,
+    -0.19986600624250483,
+    -0.0017368372553602635,
+    0.0017533490873435228,
+    0.010308789091733217,
+    -0.00401682547800265,
+    0.024709167705693647,
+    0.008107105556944095,
+    0.01464176948045815,
+    0.002408592562992317,
+    -0.08225872202972541,
+    -0.05783444281736583,
+    0.02435169389399654,
+    0.013403500451034722,
+    0.07359346522666808,
+    -0.025282128127675215,
+    -0.003319831506869443,
+    0.05754368771665132,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 180000.0,
+    "credit_amount": 664947.0,
+    "annuity": 25195.5,
+    "goods_price": 549000.0,
+    "age_years": 60.3,
+    "years_employed": 8.13,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Separated",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.04622,
+    "region_rating": 1,
+    "years_since_id_change": 13.07,
+    "years_since_registration_change": 27.23,
+    "days_since_phone_change": 1847.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.7038,
+    "ext_source_3": 0.800451,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.01742,
+    "score": 603,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4709
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4579
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1635
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1234
+     }
+    ]
+   },
+   "raw": -4.032550496184829,
+   "contributions": [
+    0.04591362554334591,
+    -0.022538545141778756,
+    -0.06133112445199274,
+    -0.47093451305877165,
+    -0.009850172048012432,
+    -0.4579203292869156,
+    0.0006115961319325627,
+    0.006031801595203208,
+    -0.0010182249190964375,
+    -0.028943043421495,
+    0.021107412442239407,
+    0.01751306398603474,
+    -0.021483422388432673,
+    -0.0594512919007389,
+    0.06747897021635631,
+    0.03787816551919071,
+    -0.019541046564657702,
+    -0.04099119673198434,
+    -5.4655319759140476e-05,
+    0.004977259456771824,
+    0.060043903842423536,
+    0.0002351891493852789,
+    0.004225552791906947,
+    0.0011469404443611342,
+    0.0027123610048041587,
+    -0.004064273981356175,
+    -0.12342428553424403,
+    -0.1635282639143491,
+    -0.043513422954283044,
+    -0.04809064258423719,
+    0.0009247080554177025,
+    0.0246459076382811,
+    0.009909999462936768,
+    0.0395209086533185,
+    0.04323561634718832,
+    -0.005050397959421609,
+    0.0006126655250209524,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 135000.0,
+    "annuity": 10093.5,
+    "goods_price": 135000.0,
+    "age_years": 50.51,
+    "years_employed": 15.1,
+    "income_type": "State servant",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "High skill tech staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.028663,
+    "region_rating": 2,
+    "years_since_id_change": 5.44,
+    "years_since_registration_change": 21.0,
+    "days_since_phone_change": 994.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.749376,
+    "ext_source_3": 0.119878,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.058123,
+    "score": 567,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.342
+     },
+     {
+      "feature": "ext_source_3",
+      "label": "external score 3",
+      "fields": [
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2557
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1636
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1571
+     }
+    ]
+   },
+   "raw": -2.7853083495721114,
+   "contributions": [
+    0.04535610936346875,
+    -0.12515262833860685,
+    0.25572028439011796,
+    0.1571062241262325,
+    0.08855233472197842,
+    0.34198082946190045,
+    0.000934777253012027,
+    -0.030105849714788867,
+    -0.16361356879612998,
+    0.026237241312998268,
+    0.0035640873607890138,
+    -0.03853072270479613,
+    -0.060506535490109196,
+    -0.07000160747021314,
+    -0.12928548242173235,
+    -0.011812393530189778,
+    -0.04002133841307955,
+    -0.13185868072163845,
+    -1.3895974248239076e-05,
+    -0.052318271911707466,
+    0.055004777165749884,
+    0.0011849887482790033,
+    0.002810421699818843,
+    0.0007543116895712766,
+    -5.878348738614611e-05,
+    0.04944681004761862,
+    -0.005454625407067606,
+    0.016507735377136935,
+    -0.018331276975102673,
+    0.01465622229775598,
+    -0.05180176957566382,
+    0.009909384700159252,
+    -0.07670202518842346,
+    0.05070018456157985,
+    -0.04540339836750459,
+    -0.004109770211448412,
+    -0.011105157321019323,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 225000.0,
+    "credit_amount": 149256.0,
+    "annuity": 17010.0,
+    "goods_price": 135000.0,
+    "age_years": 42.38,
+    "years_employed": 10.4,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.011703,
+    "region_rating": 2,
+    "years_since_id_change": 12.65,
+    "years_since_registration_change": 21.5,
+    "days_since_phone_change": 2188.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.722591,
+    "ext_source_3": 0.591977,
+    "bureau_enquiries_last_year": 3.0
+   },
+   "response": {
+    "probability_of_default": 0.024329,
+    "score": 594,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3437
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2283
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1378
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1178
+     }
+    ]
+   },
+   "raw": -3.6914602429112615,
+   "contributions": [
+    0.094318415079587,
+    -0.07821610475547806,
+    -0.06970636730661192,
+    -0.22828151442639694,
+    -0.008512515821057024,
+    -0.3436636290433613,
+    -0.0009027493997753946,
+    -0.06945626706932158,
+    -0.057904002769603405,
+    0.015916348088416698,
+    0.008105372033557113,
+    -0.02729969518962748,
+    -0.011146542259707386,
+    0.02394454856332132,
+    -0.04415249039884714,
+    0.023616800378410893,
+    0.06306426188169023,
+    -0.07942165731351974,
+    2.706254584904284e-06,
+    -0.015465365757162555,
+    0.061754095050913275,
+    0.0010022390117356659,
+    0.005297458892909297,
+    0.001212730004226041,
+    0.0007570278549474553,
+    -0.008085415215399789,
+    0.001164554899690036,
+    -0.11776364965147865,
+    -0.024217287161878133,
+    -0.10816738817397693,
+    0.01984714987897984,
+    0.015736462241298266,
+    -0.018559654309829848,
+    0.05185750624300445,
+    -0.06225033133886669,
+    -0.004112086339901696,
+    0.1377740862626882,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 62100.0,
+    "credit_amount": 272520.0,
+    "annuity": 17545.5,
+    "goods_price": 225000.0,
+    "age_years": 62.85,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 17.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.006852,
+    "region_rating": 3,
+    "years_since_id_change": 13.75,
+    "years_since_registration_change": 32.18,
+    "days_since_phone_change": 1841.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.369559,
+    "ext_source_3": 0.432962,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.049738,
+    "score": 572,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.3137
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2072
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2009
+     },
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1242
+     }
+    ]
+   },
+   "raw": -2.9499718843197718,
+   "contributions": [
+    0.004220856299452962,
+    0.0006276277437911531,
+    0.03329155942455275,
+    0.20721647909611118,
+    -0.04667551773790289,
+    0.3136849786754471,
+    -0.0010123323517196,
+    -0.05644591353865428,
+    -0.04662345617747674,
+    0.037890241712927056,
+    -0.024023308265874534,
+    -0.00042346753263135294,
+    0.05448642591763324,
+    -0.07810899974684372,
+    0.0926033340428827,
+    -0.04507225547602069,
+    -0.12415838841198465,
+    -0.033549589112943874,
+    -0.00014230367391458878,
+    -0.04923372269997433,
+    0.022141639759542853,
+    -0.0009161884289199637,
+    0.004066730900685167,
+    0.0020095017908283437,
+    0.0005408423865663192,
+    -0.021950486299494813,
+    0.07460000737102292,
+    -0.20088006499742114,
+    -0.09934408866775886,
+    -0.04411014069873047,
+    -0.046759266448355735,
+    0.009552285713603758,
+    -0.0038209905840233516,
+    0.02332856377888963,
+    -0.04586512397336602,
+    -0.00456929100483922,
+    -0.017000771275432557,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 202500.0,
+    "credit_amount": 746280.0,
+    "annuity": 47821.5,
+    "goods_price": 675000.0,
+    "age_years": 61.82,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.00496,
+    "region_rating": 2,
+    "years_since_id_change": 4.52,
+    "years_since_registration_change": 4.54,
+    "days_since_phone_change": 639.0,
+    "ext_source_1": 0.170097,
+    "ext_source_2": 0.765828,
+    "ext_source_3": 0.163426,
+    "bureau_enquiries_last_year": 5.0
+   },
+   "response": {
+    "probability_of_default": 0.15056,
+    "score": 537,
+    "decision": "refer",
+    "risk_band": "E",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.4108
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2963
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.237
+     },
+     {
+      "feature": "ext_source_2",
+      "label": "external score 2",
+      "fields": [
+       "ext_source_2"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.163
+     }
+    ]
+   },
+   "raw": -1.730214902229473,
+   "contributions": [
+    0.29626377026584316,
+    -0.16297756215044876,
+    0.148494315883539,
+    0.23698110680051837,
+    0.023613370529050815,
+    0.41080084621328233,
+    0.0038268012270118723,
+    0.016330609086078543,
+    0.07875152746907438,
+    0.026839775481337848,
+    0.01762976338226534,
+    0.007531474632916486,
+    0.026271500439717,
+    -0.10688384529718353,
+    -0.032070393052641255,
+    -0.0054430964564422075,
+    0.10126268752017091,
+    -0.020438953624136114,
+    -6.304136377904748e-05,
+    0.013230416283955191,
+    0.04941793975315957,
+    0.0015963527633271871,
+    0.003455975439734113,
+    0.0017344027532598027,
+    0.00034306908483499145,
+    -0.028721480521059894,
+    0.003953087013235103,
+    0.0715122758157376,
+    -0.0018510163749717878,
+    0.02641826497780159,
+    0.02375050416284409,
+    0.018631097067073672,
+    -0.0018186777276252264,
+    -0.12269416659302013,
+    -0.02035526840610336,
+    -0.0030099468608045504,
+    0.007018903982404021,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 202500.0,
+    "credit_amount": 341280.0,
+    "annuity": 19719.0,
+    "goods_price": 270000.0,
+    "age_years": 41.91,
+    "years_employed": 1.93,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Accountants",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.020713,
+    "region_rating": 2,
+    "years_since_id_change": 14.77,
+    "years_since_registration_change": 7.72,
+    "days_since_phone_change": 1027.0,
+    "ext_source_1": 0.614117,
+    "ext_source_2": 0.344142,
+    "ext_source_3": 0.709189,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.024452,
+    "score": 593,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2566
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2343
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1723
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.15
+     }
+    ]
+   },
+   "raw": -3.6862964332243044,
+   "contributions": [
+    -0.17227004361539258,
+    -0.0061093566671974586,
+    -0.08409312342130967,
+    0.00560897382896601,
+    -0.026822322678286346,
+    -0.256577533281011,
+    -0.034531968388930086,
+    -0.002892155953896033,
+    -0.02998101378649638,
+    0.026757418233651967,
+    0.00867149603463291,
+    -0.015673250711268173,
+    -0.02275597730189057,
+    -0.14999647929043425,
+    0.09665098203807594,
+    0.01907867229092031,
+    0.04798286564440981,
+    0.09545607281887636,
+    3.6688653378792144e-06,
+    0.08051098680560312,
+    0.043306152105076386,
+    0.0007263700021942155,
+    -0.001210934838009647,
+    0.0012978864744241797,
+    0.0031318804255490336,
+    0.015132327464247941,
+    4.735074715752992e-05,
+    -0.09830375572036441,
+    -0.006450538967593998,
+    0.033144608841771304,
+    -0.0366422456935468,
+    0.012369408579409234,
+    0.01655722532788652,
+    -0.132463351498976,
+    -0.03564492467319242,
+    -0.006505475888188534,
+    -0.234259035547092,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 252000.0,
+    "credit_amount": 301464.0,
+    "annuity": 20277.0,
+    "goods_price": 238500.0,
+    "age_years": 36.28,
+    "years_employed": 6.93,
+    "income_type": "State servant",
+    "education": "Higher education",
+    "family_status": "Separated",
+    "housing_type": "House / apartment",
+    "occupation": "Accountants",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 3,
+    "family_members": 4,
+    "region_population_relative": 0.006629,
+    "region_rating": 2,
+    "years_since_id_change": 11.25,
+    "years_since_registration_change": 6.81,
+    "days_since_phone_change": 975.0,
+    "ext_source_1": 0.570433,
+    "ext_source_2": 0.612654,
+    "ext_source_3": 0.106156,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.077867,
+    "score": 558,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.411
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2142
+     },
+     {
+      "feature": "ext_source_3",
+      "label": "external score 3",
+      "fields": [
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1829
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.172
+     }
+    ]
+   },
+   "raw": -2.4716819083145314,
+   "contributions": [
+    -0.16414496522613203,
+    0.037711744593725186,
+    0.18294025849832582,
+    0.1719722569106964,
+    0.1095722912871254,
+    0.4110445504979516,
+    -0.01226500647458372,
+    -0.02563624179490912,
+    -0.029007257962634262,
+    0.023860631353959917,
+    0.0010843334650490672,
+    -0.02718014749925702,
+    -0.030446412837551607,
+    0.06245739069831632,
+    0.13606756054153654,
+    -0.009527981494875729,
+    0.014140587986742299,
+    -0.024937169180488987,
+    2.3427426225491788e-05,
+    -0.023657725415538566,
+    0.044657537524784234,
+    0.0009211227813963182,
+    0.0017101634383202163,
+    -0.01752970898893226,
+    -0.003180549784547745,
+    -0.06225034497335034,
+    -0.0026410048287535456,
+    0.012381303608455452,
+    -0.013032671665831143,
+    0.03220254312698414,
+    -0.03244017925819867,
+    0.012311330316699298,
+    -0.07717473714715421,
+    -0.16349014381254143,
+    0.05009310004923164,
+    -0.0045531982581434064,
+    -0.21419130398721117,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 202500.0,
+    "annuity": 21393.0,
+    "goods_price": 202500.0,
+    "age_years": 22.09,
+    "years_employed": 4.13,
+    "income_type": "Commercial associate",
+    "education": "Incomplete higher",
+    "family_status": "Single / not married",
+    "housing_type": "With parents",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.022625,
+    "region_rating": 2,
+    "years_since_id_change": 2.01,
+    "years_since_registration_change": 19.49,
+    "days_since_phone_change": 730.0,
+    "ext_source_1": 0.142311,
+    "ext_source_2": 0.338381,
+    "ext_source_3": 0.326475,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.072495,
+    "score": 561,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.6793
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.578
+     },
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2967
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2589
+     }
+    ]
+   },
+   "raw": -2.548973457938963,
+   "contributions": [
+    0.14565760264048871,
+    0.02021946906560733,
+    0.036101271236777706,
+    0.258926628787313,
+    0.023655524515928117,
+    0.6792731263480769,
+    -0.011655591134126873,
+    0.005453885499415189,
+    -0.004177337976798978,
+    0.03976672125618168,
+    -0.007007879287515138,
+    -0.0312465209023084,
+    -0.009438838455338421,
+    -0.5780462418249692,
+    -0.08321511078352109,
+    -0.0192843501343226,
+    -0.2966941598717271,
+    0.0321965221606996,
+    1.2311711257236076e-05,
+    0.005591129240672985,
+    0.043349419388700794,
+    0.0016776598769867002,
+    0.0037528903852405223,
+    -0.0002462925964856753,
+    0.0027094133036656785,
+    0.018813776172559464,
+    -0.016838601142546247,
+    0.05707102380593071,
+    -0.018608502979207187,
+    0.037044877134329315,
+    0.004800433152158025,
+    0.009944981923077592,
+    -0.023429288775299793,
+    -0.05757971988720946,
+    0.04657888552286572,
+    0.011475171438492159,
+    -0.03603045492458713,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 481176.0,
+    "annuity": 23278.5,
+    "goods_price": 360000.0,
+    "age_years": 50.02,
+    "years_employed": 6.92,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.005313,
+    "region_rating": 2,
+    "years_since_id_change": 5.0,
+    "years_since_registration_change": 19.06,
+    "days_since_phone_change": 2106.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.598763,
+    "ext_source_3": 0.368969,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.107371,
+    "score": 548,
+    "decision": "refer",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1832
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1561
+     },
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.152
+     },
+     {
+      "feature": "goods_price",
+      "label": "goods price",
+      "fields": [
+       "goods_price"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1172
+     }
+    ]
+   },
+   "raw": -2.1178791944192015,
+   "contributions": [
+    0.06334296007928053,
+    0.04026668953940401,
+    0.07724157813759783,
+    0.1831632225041964,
+    -0.036718861716344524,
+    0.04941785818511061,
+    0.006039410697708714,
+    0.008275373749399044,
+    -0.014222232568351081,
+    0.11716951711729419,
+    -0.008534897413981911,
+    0.0005520717795449103,
+    0.006600749036176641,
+    0.156107718867344,
+    0.15199207866889494,
+    -0.0003295113010152518,
+    -0.023969509225586157,
+    -0.043445979810983144,
+    -5.4655319759140476e-05,
+    0.03178323459270547,
+    0.07079836660379829,
+    0.00011230482019305888,
+    0.0030059013483244123,
+    0.0023216655210712756,
+    0.00046482365265341515,
+    -0.04872719881802413,
+    -0.011282369818647808,
+    0.035270008112502485,
+    -0.0026118912720648983,
+    -0.11582192162300323,
+    -0.03314356587820975,
+    0.021706666080454063,
+    0.018387740423278096,
+    0.05100228271289811,
+    -0.02868268077205103,
+    -0.009598660977321663,
+    0.003789811695733532,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 278460.0,
+    "annuity": 21676.5,
+    "goods_price": 225000.0,
+    "age_years": 27.17,
+    "years_employed": 0.48,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.020246,
+    "region_rating": 3,
+    "years_since_id_change": 0.67,
+    "years_since_registration_change": 0.8,
+    "days_since_phone_change": 0.0,
+    "ext_source_1": 0.196134,
+    "ext_source_2": 0.094081,
+    "ext_source_3": null,
+    "bureau_enquiries_last_year": null
+   },
+   "response": {
+    "probability_of_default": 0.265008,
+    "score": 517,
+    "decision": "decline",
+    "risk_band": "F",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.8633
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.3511
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1627
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1273
+     }
+    ]
+   },
+   "raw": -1.0201001566643841,
+   "contributions": [
+    0.05530678918990922,
+    -0.01702416385126438,
+    -0.10478366735021935,
+    0.3511197386298129,
+    0.054204953065007784,
+    0.8632774846421282,
+    0.004207168927262548,
+    -0.022814731322551098,
+    -0.005615898027003633,
+    0.038998598540032514,
+    -0.012101914086414705,
+    0.009909950944164428,
+    -0.00966255757567863,
+    -0.05884530954583303,
+    0.10474644346331857,
+    -0.005138227432492785,
+    -0.06903229332632958,
+    0.07887046185176343,
+    0.0015927498938955898,
+    0.052146994404352956,
+    0.04849959309635345,
+    0.0028002247483194117,
+    0.0016509605512586552,
+    -1.700690210381155e-06,
+    -0.003003871125488927,
+    0.00345676130894497,
+    0.12729903722138952,
+    0.16267688247741466,
+    0.061409950244905843,
+    0.000821741806333385,
+    0.1183852516142066,
+    0.010019625066404478,
+    0.01785225600798858,
+    0.05270014817986911,
+    -0.04223419788913839,
+    -0.004501887571743062,
+    -0.04774621091562932,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 180000.0,
+    "credit_amount": 511249.5,
+    "annuity": 26230.5,
+    "goods_price": 382500.0,
+    "age_years": 37.54,
+    "years_employed": 2.89,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Civil marriage",
+    "housing_type": "With parents",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.035792,
+    "region_rating": 2,
+    "years_since_id_change": 6.17,
+    "years_since_registration_change": 12.43,
+    "days_since_phone_change": 1591.0,
+    "ext_source_1": 0.358564,
+    "ext_source_2": 0.647877,
+    "ext_source_3": 0.728141,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.055196,
+    "score": 569,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3228
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1261
+     },
+     {
+      "feature": "ext_missing",
+      "label": "external scores missing",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.115
+     },
+     {
+      "feature": "goods_price",
+      "label": "goods price",
+      "fields": [
+       "goods_price"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1071
+     }
+    ]
+   },
+   "raw": -2.8400778908712354,
+   "contributions": [
+    -0.07600856773009071,
+    0.012656826699938062,
+    -0.0811904612576209,
+    -0.12609935854776594,
+    -0.03716711027677703,
+    -0.3228204726759349,
+    -0.11495853542378436,
+    0.003219760986253791,
+    0.05185735474104491,
+    0.10709110593227197,
+    0.012171293297603965,
+    0.011175669277902086,
+    -0.031051884153467452,
+    0.09485584390341206,
+    0.04309415788276844,
+    0.0067061854917387234,
+    0.07997165366104847,
+    0.04525472799324121,
+    9.552773086441727e-06,
+    0.02197533129863417,
+    0.09624620069005817,
+    0.0017704317156034227,
+    -0.00957901672705341,
+    -0.00017853272036466694,
+    0.002004354240432614,
+    -0.018250574232764983,
+    0.0013529790649293176,
+    0.02601495299010357,
+    0.00625433198800092,
+    -0.01807839532595987,
+    -0.01853113871802986,
+    0.02390554268205104,
+    -0.02305474282870637,
+    0.06479087571524882,
+    0.052267168946494275,
+    0.03928322644184129,
+    0.07250866316279393,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 225000.0,
+    "credit_amount": 788472.0,
+    "annuity": 45396.0,
+    "goods_price": 688500.0,
+    "age_years": 47.76,
+    "years_employed": 13.41,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.032561,
+    "region_rating": 1,
+    "years_since_id_change": 2.66,
+    "years_since_registration_change": 10.58,
+    "days_since_phone_change": 628.0,
+    "ext_source_1": 0.861907,
+    "ext_source_2": 0.703978,
+    "ext_source_3": 0.531686,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.01068,
+    "score": 618,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4347
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3805
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.215
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1888
+     }
+    ]
+   },
+   "raw": -4.5286428171376425,
+   "contributions": [
+    -0.18875862775757016,
+    -0.005532029668775488,
+    -0.03954467871435554,
+    -0.43465895970873225,
+    -0.020358755215768527,
+    -0.38046099215127505,
+    -0.04160767940900897,
+    0.0049205431508173155,
+    0.06392777597556554,
+    -0.1466410034655028,
+    -0.005941716775371946,
+    0.015024738449415124,
+    -0.0059164524621960835,
+    -0.21504509126596136,
+    0.03988706107220942,
+    -0.0007727391953931902,
+    -0.004823121241560624,
+    -0.06831215166546632,
+    -1.1673639342794088e-05,
+    -0.048766408170235816,
+    0.039798301102821454,
+    -0.0007662465793680027,
+    0.002003812071061763,
+    0.0017312255972810819,
+    0.00030246292715084165,
+    0.025609909765048733,
+    -0.15581041847415378,
+    0.08439420227924069,
+    0.00489822180789818,
+    0.019242485772302663,
+    -0.0660364217619623,
+    0.018594835340962325,
+    0.008111850250398265,
+    -0.12457020421329813,
+    -0.04412275124735616,
+    -0.006024482156338113,
+    -0.013060345931391763,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 47250.0,
+    "credit_amount": 536917.5,
+    "annuity": 23778.0,
+    "goods_price": 463500.0,
+    "age_years": 62.37,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.010556,
+    "region_rating": 3,
+    "years_since_id_change": 16.31,
+    "years_since_registration_change": 13.37,
+    "days_since_phone_change": 0.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.19159,
+    "ext_source_3": 0.452534,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.07244,
+    "score": 561,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.524
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2779
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2268
+     },
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1068
+     }
+    ]
+   },
+   "raw": -2.5498055216404074,
+   "contributions": [
+    0.0034974222817998344,
+    0.0018608046810955972,
+    0.017159070207171626,
+    0.22678027114309993,
+    -0.0502559164197206,
+    0.5239580143480357,
+    -0.0033333877785677625,
+    -0.012098302725879867,
+    0.011525702970692005,
+    -0.05372652549233501,
+    0.013510742575027358,
+    0.032388575736323845,
+    0.09494739701089117,
+    -0.071359867645202,
+    -0.01915877358110676,
+    -0.04791071060518027,
+    -0.10684910038552314,
+    -0.02897380391321509,
+    -6.304136377904748e-05,
+    -0.03212152773715492,
+    0.04057311468381802,
+    0.001112239040360317,
+    0.0020649155864480473,
+    0.001508196660062998,
+    0.0006905148518494977,
+    -0.039292738348508806,
+    0.10217651414658974,
+    -0.2778712980410468,
+    -0.017396018174277373,
+    0.028222022500092973,
+    0.010360901130325272,
+    0.01599533292081071,
+    -0.011791980297953584,
+    0.01755814780534889,
+    -0.03658395374937099,
+    -0.004660787890935684,
+    -0.042700395941077184,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 180000.0,
+    "credit_amount": 479799.0,
+    "annuity": 24628.5,
+    "goods_price": 400500.0,
+    "age_years": 62.14,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.04622,
+    "region_rating": 1,
+    "years_since_id_change": 11.35,
+    "years_since_registration_change": 41.09,
+    "days_since_phone_change": 1965.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.738087,
+    "ext_source_3": 0.342529,
+    "bureau_enquiries_last_year": 6.0
+   },
+   "response": {
+    "probability_of_default": 0.035665,
+    "score": 582,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1731
+     },
+     {
+      "feature": "years_since_registration_change",
+      "label": "years since registration changed",
+      "fields": [
+       "years_since_registration_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1616
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1543
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1416
+     }
+    ]
+   },
+   "raw": -3.2972704263809325,
+   "contributions": [
+    0.011664835695770889,
+    -0.09681721813522069,
+    0.04818106764754763,
+    0.09179858979999019,
+    -0.04179050827340093,
+    -0.173101525660223,
+    -0.0019284638967817654,
+    0.0068271122926024655,
+    0.01054777956647867,
+    0.07379850160222513,
+    0.01298314483695396,
+    -0.002442777829430283,
+    -0.02449600929552923,
+    0.07344600783134915,
+    0.10293044200859972,
+    0.0030630837654338295,
+    0.008299985969875774,
+    -0.0009253104111494303,
+    -6.304136377904748e-05,
+    -0.013783856341803614,
+    0.05221164167441298,
+    0.0004732875372019764,
+    0.002673457610696286,
+    0.0009558438762838805,
+    0.0014474310546456353,
+    -0.03418248834345329,
+    -0.15431697728506338,
+    -0.019295657317948144,
+    -0.161641924133497,
+    -0.03294577098971917,
+    0.005592816227867763,
+    0.030332743248640333,
+    0.0045275589058350425,
+    -0.14160768059673776,
+    -0.026184919560756508,
+    -0.006795376413614496,
+    -0.06715895985581778,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 157500.0,
+    "credit_amount": 1731901.5,
+    "annuity": 53757.0,
+    "goods_price": 1548000.0,
+    "age_years": 57.79,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": true,
+    "owns_realty": false,
+    "car_age_years": 4.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.020246,
+    "region_rating": 3,
+    "years_since_id_change": 1.82,
+    "years_since_registration_change": 4.59,
+    "days_since_phone_change": 535.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.550713,
+    "ext_source_3": 0.686382,
+    "bureau_enquiries_last_year": 3.0
+   },
+   "response": {
+    "probability_of_default": 0.031029,
+    "score": 586,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3087
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2562
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1671
+     },
+     {
+      "feature": "ext_source_3",
+      "label": "external score 3",
+      "fields": [
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1136
+     }
+    ]
+   },
+   "raw": -3.441323728860403,
+   "contributions": [
+    0.029619584714970962,
+    0.034979556404727476,
+    -0.11355784668999298,
+    -0.16709596553911088,
+    -0.010603027287797407,
+    -0.30866104590409615,
+    -0.009009419169578998,
+    0.0472843662529012,
+    0.08372538484045645,
+    -0.08988265428433961,
+    0.0006001009303720345,
+    0.06307917952849856,
+    0.028324638939275202,
+    0.028581043903552004,
+    -0.015939197825888252,
+    -0.0027166469523110214,
+    -0.07502432263254834,
+    -0.025601250414887283,
+    -9.899525264754555e-05,
+    -0.01823913071198271,
+    -0.2561917749514229,
+    -0.0013656703469788446,
+    -0.009921024942441504,
+    0.0012139553865234429,
+    4.31190601280282e-05,
+    0.0022272915606320375,
+    0.08702574407426794,
+    0.06967142005201472,
+    -0.0018354603990241567,
+    0.02990077327269715,
+    0.011433374480214125,
+    0.01620730863315799,
+    0.00041560445878636884,
+    0.04302393253402851,
+    -0.04099138792540534,
+    -0.004665348253299231,
+    -0.027732646574432245,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 67500.0,
+    "credit_amount": 198085.5,
+    "annuity": 14940.0,
+    "goods_price": 171000.0,
+    "age_years": 51.94,
+    "years_employed": 5.49,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 2,
+    "family_members": 4,
+    "region_population_relative": 0.018634,
+    "region_rating": 2,
+    "years_since_id_change": 6.9,
+    "years_since_registration_change": 4.5,
+    "days_since_phone_change": 1041.0,
+    "ext_source_1": 0.429291,
+    "ext_source_2": 0.403538,
+    "ext_source_3": 0.569149,
+    "bureau_enquiries_last_year": 5.0
+   },
+   "response": {
+    "probability_of_default": 0.065847,
+    "score": 564,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1986
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1378
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1112
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.0876
+     }
+    ]
+   },
+   "raw": -2.6523126911907706,
+   "contributions": [
+    -0.06271832894097987,
+    0.01701232378125523,
+    -0.05757131180387976,
+    0.1986482898638165,
+    -0.02628168032231647,
+    0.016005964937976274,
+    -0.018793485199178887,
+    0.0006780180244291135,
+    -0.1377669726316028,
+    0.025499788864300158,
+    -0.020852586797002186,
+    -0.01019640535792013,
+    0.015059193598090286,
+    -0.11117468388973938,
+    0.06251668662664946,
+    -0.03697308526556506,
+    0.06456453779829253,
+    0.004153953300191757,
+    1.9102662282142884e-06,
+    0.029478044032145972,
+    0.05830730513086933,
+    0.0015600342460967054,
+    0.0016780556590056607,
+    0.003708115348727684,
+    -0.008217517975670474,
+    0.008834811261586993,
+    -0.005445389016260378,
+    0.009458032383810176,
+    -0.002601412550449091,
+    0.031995165988811344,
+    0.02465245784297812,
+    0.009739221815511527,
+    0.017780221041130678,
+    0.048849090023825745,
+    -0.04703599300127904,
+    -0.004953692330651526,
+    0.08763592388541587,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 283500.0,
+    "credit_amount": 315000.0,
+    "annuity": 32274.0,
+    "goods_price": 315000.0,
+    "age_years": 58.52,
+    "years_employed": 14.56,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": true,
+    "owns_realty": false,
+    "car_age_years": 7.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.022625,
+    "region_rating": 2,
+    "years_since_id_change": 13.39,
+    "years_since_registration_change": 31.33,
+    "days_since_phone_change": 1418.0,
+    "ext_source_1": 0.472694,
+    "ext_source_2": 0.618517,
+    "ext_source_3": 0.499272,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.019633,
+    "score": 600,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.5535
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1644
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1605
+     },
+     {
+      "feature": "years_employed",
+      "label": "years employed",
+      "fields": [
+       "years_employed"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1348
+     }
+    ]
+   },
+   "raw": -3.9107228037188175,
+   "contributions": [
+    0.025944107779128655,
+    0.013786000431858783,
+    -0.0074554738387772514,
+    0.09857360306444173,
+    -0.012619194802853175,
+    -0.16053080372791526,
+    -0.005796912761137025,
+    -0.009894760331332133,
+    0.06210460666950902,
+    0.05137388635706008,
+    0.012088626475085565,
+    -0.023898368374776786,
+    -0.03571411604629479,
+    -0.5534562171419565,
+    -0.10982037669070123,
+    0.020214275426310643,
+    0.04501354635376383,
+    -0.13475385509055535,
+    9.21655246265594e-06,
+    -0.0908031894997366,
+    -0.11342913136249697,
+    -0.001317409596132777,
+    -0.004372104500137277,
+    0.0017549950859375657,
+    -0.002537860129107321,
+    0.02926364860831783,
+    -0.001376673623558033,
+    -0.164398730204187,
+    -0.015584344952898753,
+    0.004055292456715244,
+    -0.00974314888930597,
+    0.016264134211331608,
+    0.011946381510136526,
+    0.034859556703107655,
+    -0.035229786168476364,
+    -0.004173220963509898,
+    -0.0015217108787181285,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 945000.0,
+    "annuity": 40036.5,
+    "goods_price": 945000.0,
+    "age_years": 59.39,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.006629,
+    "region_rating": 2,
+    "years_since_id_change": 12.19,
+    "years_since_registration_change": 19.22,
+    "days_since_phone_change": 605.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.703814,
+    "ext_source_3": 0.718033,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.014045,
+    "score": 610,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4345
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4056
+     },
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1137
+     },
+     {
+      "feature": "goods_price",
+      "label": "goods price",
+      "fields": [
+       "goods_price"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.0997
+     }
+    ]
+   },
+   "raw": -4.2513373856316825,
+   "contributions": [
+    0.030143204107418983,
+    -0.024950186188744304,
+    -0.09453647354599883,
+    -0.40564935223468984,
+    -0.013278220094473263,
+    -0.43448894605877647,
+    -0.0035506972039561547,
+    0.022260842204791197,
+    0.09428681525605086,
+    -0.0996923527582916,
+    0.003582412718624263,
+    -0.0011468768061148765,
+    0.043197274312734714,
+    -0.0921975763239507,
+    -0.11371363677883393,
+    -0.012259661950270822,
+    -0.0829249308896072,
+    -0.04264011010894059,
+    -6.304136377904748e-05,
+    0.0032466263129568517,
+    0.05486890744589561,
+    0.0006552759221483555,
+    -0.00555649481892112,
+    0.0005349101694483189,
+    -0.00010717596908808218,
+    -0.042849007107753675,
+    -0.014961101887219415,
+    -0.09568487841767596,
+    -0.007267745818085387,
+    0.03321097640362681,
+    -0.06902155093585559,
+    0.019057455796984805,
+    0.002660660065315902,
+    0.04495189000427169,
+    -0.046835276516884745,
+    -0.005848107758196409,
+    -0.055223942986410264,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 225000.0,
+    "annuity": 24232.5,
+    "goods_price": 225000.0,
+    "age_years": 35.15,
+    "years_employed": 3.18,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Security staff",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 12.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.009657,
+    "region_rating": 2,
+    "years_since_id_change": 11.52,
+    "years_since_registration_change": 11.52,
+    "days_since_phone_change": 1376.0,
+    "ext_source_1": 0.179367,
+    "ext_source_2": 0.727347,
+    "ext_source_3": 0.553165,
+    "bureau_enquiries_last_year": 4.0
+   },
+   "response": {
+    "probability_of_default": 0.05908,
+    "score": 567,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1846
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.158
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1298
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.125
+     }
+    ]
+   },
+   "raw": -2.7679646929809327,
+   "contributions": [
+    0.12980771500877106,
+    -0.09751258934847491,
+    -0.050483901652585046,
+    0.15797973012274208,
+    7.950847968229119e-05,
+    -0.18456128354197332,
+    -0.021006620336492254,
+    -0.0005270826617599208,
+    0.0011705371854187998,
+    0.06667550775139144,
+    0.0012654916137477031,
+    -0.0036057904042274247,
+    -0.005347587722753332,
+    -0.08966290249200234,
+    -0.07199161077203678,
+    -0.004746167189812357,
+    0.06812574034532043,
+    0.07389590737555649,
+    1.4734429625561733e-05,
+    0.048294474208210945,
+    -0.09109698769826526,
+    -0.006129034210692056,
+    0.006857788207783605,
+    0.002486102613575386,
+    -0.0005589085679106008,
+    -0.04900258672761017,
+    -0.0011374972855711935,
+    0.01124661578732928,
+    -0.00038046639656982,
+    0.009799065126497513,
+    -0.0009044629733757002,
+    0.01708925928250895,
+    0.01960188647508031,
+    0.05088781585351578,
+    -0.03681075082011242,
+    -0.003235201138865896,
+    0.1250061509228227,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 194922.0,
+    "annuity": 14701.5,
+    "goods_price": 157500.0,
+    "age_years": 56.02,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.009657,
+    "region_rating": 2,
+    "years_since_id_change": 10.13,
+    "years_since_registration_change": 29.49,
+    "days_since_phone_change": 784.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.687459,
+    "ext_source_3": 0.647977,
+    "bureau_enquiries_last_year": 3.0
+   },
+   "response": {
+    "probability_of_default": 0.022951,
+    "score": 595,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3569
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2253
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1301
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1067
+     }
+    ]
+   },
+   "raw": -3.751169843272444,
+   "contributions": [
+    0.0376114804858288,
+    -0.006233186909184001,
+    -0.09131086954246762,
+    -0.22534235279166268,
+    0.00294812007451996,
+    -0.3569263695303369,
+    -0.005172717865757537,
+    -0.0016829203494885283,
+    -0.1300695944092054,
+    0.022832619103894548,
+    -0.0180975041114876,
+    0.0007659956116723777,
+    -0.04041280177172761,
+    -0.10673355380905358,
+    0.0644271371923026,
+    -0.001359490177551726,
+    -0.08229717193064756,
+    -0.03928966114339437,
+    -6.304136377904748e-05,
+    0.01042853401091844,
+    0.054112106630084755,
+    0.0006193751028001067,
+    0.0046760575824129885,
+    0.0003348754476982569,
+    0.0011626282502609812,
+    -0.038386444614695855,
+    -0.001220253382020636,
+    0.037382140317317784,
+    -0.06252493904900829,
+    0.04455567807498672,
+    0.02045301216026726,
+    0.012900667922881637,
+    0.006003386116864304,
+    0.047306677261565344,
+    -0.027522353096139925,
+    -0.006231865109035352,
+    -0.03926595183265394,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 189000.0,
+    "credit_amount": 1572750.0,
+    "annuity": 48946.5,
+    "goods_price": 1350000.0,
+    "age_years": 61.39,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.072508,
+    "region_rating": 1,
+    "years_since_id_change": 7.4,
+    "years_since_registration_change": 45.04,
+    "days_since_phone_change": 3373.0,
+    "ext_source_1": 0.845746,
+    "ext_source_2": 0.638795,
+    "ext_source_3": 0.56206,
+    "bureau_enquiries_last_year": 4.0
+   },
+   "response": {
+    "probability_of_default": 0.019901,
+    "score": 600,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3737
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3626
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2143
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1679
+     }
+    ]
+   },
+   "raw": -3.896868197966019,
+   "contributions": [
+    -0.21432364637345208,
+    0.019317932200974056,
+    -0.038792944510258824,
+    -0.3625710757450456,
+    -0.007746740541549237,
+    -0.37370163658520433,
+    -0.038784924425726175,
+    -0.028924499422611674,
+    0.05143947681746,
+    -0.055264049446529434,
+    0.013896079564546016,
+    0.042871692426542964,
+    0.034744800778304295,
+    0.0943452665307837,
+    0.06422511938980342,
+    0.015522159332556408,
+    0.11016968512070131,
+    0.009020941158509961,
+    -7.322024088346187e-05,
+    0.014346770757480393,
+    0.04479115335338146,
+    -0.0007903925291058204,
+    -0.01168163761951794,
+    0.0005672973685972654,
+    0.0006708934699561003,
+    -0.020315319155823422,
+    -0.16791526903302165,
+    0.016246638053961572,
+    -0.09001656468540417,
+    -0.05706864460816484,
+    0.015546896976121034,
+    0.022066449917917442,
+    0.009535287618091656,
+    -0.10857936020601505,
+    -0.039321789134165744,
+    -0.005816114313277717,
+    -0.014957618396533128,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 315000.0,
+    "credit_amount": 1019299.5,
+    "annuity": 49167.0,
+    "goods_price": 837000.0,
+    "age_years": 63.58,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Incomplete higher",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.020713,
+    "region_rating": 2,
+    "years_since_id_change": 12.1,
+    "years_since_registration_change": 17.65,
+    "days_since_phone_change": 91.0,
+    "ext_source_1": 0.568697,
+    "ext_source_2": 0.5897,
+    "ext_source_3": 0.37065,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.103589,
+    "score": 549,
+    "decision": "refer",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.21
+     },
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.17
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1658
+     },
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1049
+     }
+    ]
+   },
+   "raw": -2.1579699001391086,
+   "contributions": [
+    0.0805318082157874,
+    0.03414052078091501,
+    0.05201999283414023,
+    0.20997005602700117,
+    -0.04226040939103241,
+    -0.022201371015812047,
+    -0.00810054642759405,
+    0.03438915676584437,
+    0.10077039770687371,
+    -0.06648745648255944,
+    -0.028579475074394158,
+    0.01707624106927412,
+    -0.004782725961043363,
+    0.16583442241281424,
+    0.10485072131329479,
+    0.007493808690444284,
+    0.1699677946037745,
+    0.004748091802776219,
+    -0.00011652866215050509,
+    -0.009074372452939808,
+    0.06290449353721007,
+    -0.0006683947526981687,
+    -0.005602436051457779,
+    0.00044525949084095446,
+    0.0008570660839875817,
+    0.008874223420423754,
+    0.004995104440657995,
+    -0.07706956033934811,
+    -0.0070530532825370485,
+    -0.006092595350756019,
+    -0.05141208798187911,
+    0.025214262194044847,
+    0.0075847623591049915,
+    -0.02661824261558231,
+    -0.021871287836059503,
+    -0.004465206507854355,
+    -0.028635041873200987,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 90000.0,
+    "credit_amount": 224149.5,
+    "annuity": 24138.0,
+    "goods_price": 193500.0,
+    "age_years": 27.44,
+    "years_employed": 2.2,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Civil marriage",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.007114,
+    "region_rating": 2,
+    "years_since_id_change": 7.39,
+    "years_since_registration_change": 4.52,
+    "days_since_phone_change": 300.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.611959,
+    "ext_source_3": 0.45611,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.112809,
+    "score": 547,
+    "decision": "refer",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.19
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1724
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1401
+     },
+     {
+      "feature": "years_employed",
+      "label": "years employed",
+      "fields": [
+       "years_employed"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1387
+     }
+    ]
+   },
+   "raw": -2.0623643202045403,
+   "contributions": [
+    0.19001538318048491,
+    0.060386271648154105,
+    -0.01871769508050738,
+    0.17242638908209149,
+    -0.02833179589096944,
+    -0.14007859826290112,
+    0.013159695070009811,
+    -0.0284772341284227,
+    -0.01975619940655495,
+    0.039127107417704476,
+    -0.02454820417124942,
+    0.014993306403333257,
+    0.099802582908162,
+    -0.042697573377002626,
+    0.07954856466190845,
+    -0.023144473044667015,
+    0.04485267915541299,
+    0.13866202139100614,
+    -1.0075674785506108e-05,
+    0.052094733648444344,
+    0.07936420087864113,
+    0.002021353470056821,
+    0.001152019978700341,
+    0.004750906283828629,
+    -0.0025672434122140184,
+    -0.043184006491005685,
+    -0.000963529123648164,
+    0.01592529851821092,
+    0.00024640984433289663,
+    0.026029060355576353,
+    -0.01256489617706326,
+    0.010999723233595627,
+    0.014257753175397557,
+    0.08339608882870528,
+    0.09442713064400529,
+    -0.004587260178665893,
+    -0.0708269237332263,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 1057266.0,
+    "annuity": 43762.5,
+    "goods_price": 945000.0,
+    "age_years": 64.9,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.005084,
+    "region_rating": 2,
+    "years_since_id_change": 7.32,
+    "years_since_registration_change": 5.69,
+    "days_since_phone_change": 1069.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.437693,
+    "ext_source_3": 0.576209,
+    "bureau_enquiries_last_year": 4.0
+   },
+   "response": {
+    "probability_of_default": 0.051337,
+    "score": 571,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.174
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1449
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1062
+     },
+     {
+      "feature": "annuity",
+      "label": "yearly repayment",
+      "fields": [
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1033
+     }
+    ]
+   },
+   "raw": -2.9166383544772723,
+   "contributions": [
+    0.011686989166828799,
+    0.016739581278642123,
+    -0.06315190378949936,
+    0.14494290640582203,
+    -0.03815503314504141,
+    -0.17396837968770051,
+    -0.006857486397626373,
+    0.006050437150811981,
+    0.10326762709337464,
+    -0.09074469167669824,
+    -0.0013808862408645202,
+    0.02554176150262191,
+    0.059696764519867586,
+    -0.10619263366024967,
+    -0.04283936562760928,
+    -0.000612192439738799,
+    0.04986233431596875,
+    -0.02272404300207267,
+    -1.973294251200427e-05,
+    -0.030521414178247785,
+    0.05634313762733092,
+    0.0011879784425678117,
+    0.0017845183193038237,
+    0.0036953373094966786,
+    0.00025210663203799354,
+    -0.03177145344492714,
+    -0.003458868846367045,
+    0.034273730045980874,
+    0.0055405553585208675,
+    0.042143179191874165,
+    0.00018831328707360256,
+    0.015100568785480618,
+    0.0036624660445208727,
+    0.038435628860767714,
+    -0.03425060654025934,
+    -0.007737624228976425,
+    -0.04310066813835744,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 270000.0,
+    "annuity": 21460.5,
+    "goods_price": 270000.0,
+    "age_years": 48.17,
+    "years_employed": 9.33,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 7.0,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.00733,
+    "region_rating": 2,
+    "years_since_id_change": 3.04,
+    "years_since_registration_change": 5.39,
+    "days_since_phone_change": 1589.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.760413,
+    "ext_source_3": 0.819318,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.016918,
+    "score": 604,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.5316
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4975
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.4493
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2847
+     }
+    ]
+   },
+   "raw": -4.062331948278108,
+   "contributions": [
+    0.06659423329737996,
+    -0.1602623729672794,
+    -0.02935186463386387,
+    -0.5316469457543301,
+    0.004064763308946982,
+    -0.4975053177075904,
+    -0.0018498545776753736,
+    -0.02562137233216429,
+    -0.021545547276626838,
+    0.03342041682913304,
+    -0.021734144009780423,
+    0.005141767521039917,
+    0.016737164631422056,
+    0.4493070025824524,
+    -0.08942259896885643,
+    -0.0167137661379529,
+    -0.05314659164141918,
+    -0.05382725711718662,
+    8.765955968002578e-06,
+    -0.012168557888793714,
+    -0.2846675493473274,
+    -0.0017879992762414075,
+    0.002842123381252741,
+    0.001888296178881863,
+    -0.0009183437996393756,
+    -0.03017359053548878,
+    -0.00950521474886329,
+    0.01982567285345049,
+    -0.004506937581064913,
+    -0.012684752573268879,
+    -0.06610369883122907,
+    0.015776692191242767,
+    0.009500747150390055,
+    0.048727895203152995,
+    -0.04621402562308208,
+    -0.006248256039975915,
+    0.08098636183630863,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 817560.0,
+    "annuity": 30951.0,
+    "goods_price": 675000.0,
+    "age_years": 47.63,
+    "years_employed": 13.82,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Cooking staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.006629,
+    "region_rating": 2,
+    "years_since_id_change": 2.51,
+    "years_since_registration_change": 2.1,
+    "days_since_phone_change": 717.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.746838,
+    "ext_source_3": 0.713631,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.017431,
+    "score": 603,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.5368
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4754
+     },
+     {
+      "feature": "ext_source_2",
+      "label": "external score 2",
+      "fields": [
+       "ext_source_2"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1522
+     },
+     {
+      "feature": "years_employed",
+      "label": "years employed",
+      "fields": [
+       "years_employed"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.0994
+     }
+    ]
+   },
+   "raw": -4.031930320034948,
+   "contributions": [
+    0.047888148653299954,
+    -0.15217138079822815,
+    -0.06174557626630257,
+    -0.5367697984103698,
+    -0.009070561042203915,
+    -0.4754076650075032,
+    0.008684061710009666,
+    0.023563294422185275,
+    0.08249367086350826,
+    0.04113383730920548,
+    -0.002661459661543328,
+    0.023143947133357903,
+    0.03600299209838784,
+    -0.07961701353411733,
+    0.09551336074322248,
+    -0.014703660824212417,
+    -0.07858660672148349,
+    -0.09937578765800609,
+    -5.4655319759140476e-05,
+    -0.009122853160997091,
+    0.05359077852582087,
+    0.0007554299276443367,
+    0.004501319356448526,
+    0.001713925065200857,
+    -0.0011293044763398576,
+    -0.06444872346071931,
+    -0.01650890672062853,
+    0.053962197221278624,
+    -0.0012027162707484206,
+    0.021199484875618544,
+    -0.0617979222844454,
+    0.02023624959199819,
+    -0.013436369269761375,
+    0.04567534901468418,
+    -0.06307380555638444,
+    -0.00801495556426004,
+    -0.0035413527093803984,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 225000.0,
+    "annuity": 26833.5,
+    "goods_price": 225000.0,
+    "age_years": 27.85,
+    "years_employed": 0.62,
+    "income_type": "Working",
+    "education": "Incomplete higher",
+    "family_status": "Single / not married",
+    "housing_type": "House / apartment",
+    "occupation": "Accountants",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 2.0,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.028663,
+    "region_rating": 2,
+    "years_since_id_change": 7.52,
+    "years_since_registration_change": 5.83,
+    "days_since_phone_change": 0.0,
+    "ext_source_1": 0.688921,
+    "ext_source_2": 0.42923,
+    "ext_source_3": null,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.036306,
+    "score": 582,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2898
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1703
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1565
+     },
+     {
+      "feature": "family_status",
+      "label": "family status",
+      "fields": [
+       "family_status"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1242
+     }
+    ]
+   },
+   "raw": -3.2787879490188123,
+   "contributions": [
+    -0.15652337557615337,
+    0.00652770156803641,
+    -0.019665245251558553,
+    0.00536808459470917,
+    -0.03375371174849905,
+    -0.17027304256556702,
+    0.0027853422925496357,
+    -0.008401312837051499,
+    0.013309017879975604,
+    0.08190119511347181,
+    -0.003129449435579945,
+    -0.012628661703648965,
+    0.04324068336070691,
+    0.08554633420270047,
+    -0.08742952083888494,
+    0.01861062456977212,
+    -0.09847583699100451,
+    0.0866317613589586,
+    1.2606732180688962e-05,
+    0.04799335998208727,
+    -0.09049910867582962,
+    -0.0018958846854153731,
+    0.00041892643516444877,
+    0.003982346540208175,
+    0.002558743026639277,
+    0.05041828860730683,
+    -0.002477827335468089,
+    0.001167885211390772,
+    0.027619779242277043,
+    0.0015291358794923301,
+    -0.03800977372903425,
+    0.008285761170150042,
+    0.011382883606910284,
+    -0.04575823111397096,
+    0.12421876283148979,
+    -0.004002381309573679,
+    -0.28982651759833056,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 99000.0,
+    "credit_amount": 360000.0,
+    "annuity": 17446.5,
+    "goods_price": 360000.0,
+    "age_years": 32.05,
+    "years_employed": 4.24,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.019101,
+    "region_rating": 2,
+    "years_since_id_change": 0.56,
+    "years_since_registration_change": 13.67,
+    "days_since_phone_change": 631.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.565161,
+    "ext_source_3": null,
+    "bureau_enquiries_last_year": null
+   },
+   "response": {
+    "probability_of_default": 0.145218,
+    "score": 538,
+    "decision": "refer",
+    "risk_band": "E",
+    "reasons": [
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1856
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1836
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1499
+     },
+     {
+      "feature": "ext_missing",
+      "label": "external scores missing",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.137
+     }
+    ]
+   },
+   "raw": -1.7726104249750245,
+   "contributions": [
+    0.14987309263061976,
+    0.061875281073398535,
+    -0.03221159110993674,
+    -0.04508557702195446,
+    0.009904338642362094,
+    -0.18362245935103771,
+    0.13702065736244826,
+    0.009116407621213948,
+    -0.030518488820628926,
+    0.10683936362582472,
+    -0.026357078447723382,
+    -0.0035405358225384835,
+    -0.001387718681102624,
+    0.11032057803146339,
+    -0.08673491726895169,
+    -0.005150643126413418,
+    0.09216056522095449,
+    0.0684237507650386,
+    2.706254584904284e-06,
+    0.009464720723826085,
+    0.10049433532545912,
+    0.0030509900641768656,
+    0.0021787667181387273,
+    0.0017093199671282177,
+    0.0003882737458129305,
+    0.015222984764999364,
+    -0.0043877155885979026,
+    0.18560265429211437,
+    0.022779609132179784,
+    0.053413564260301194,
+    0.13002912328004496,
+    0.01720641154428392,
+    0.023625261096283295,
+    0.09993720149616184,
+    -0.0462684915797939,
+    -0.007568605560852201,
+    0.12913073159511335,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 157500.0,
+    "credit_amount": 450000.0,
+    "annuity": 19197.0,
+    "goods_price": 450000.0,
+    "age_years": 42.43,
+    "years_employed": 2.21,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Separated",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 2,
+    "region_population_relative": 0.026392,
+    "region_rating": 2,
+    "years_since_id_change": 13.49,
+    "years_since_registration_change": 3.5,
+    "days_since_phone_change": 3448.0,
+    "ext_source_1": 0.459286,
+    "ext_source_2": 0.720305,
+    "ext_source_3": 0.502878,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.026994,
+    "score": 591,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2415
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1541
+     },
+     {
+      "feature": "days_since_phone_change",
+      "label": "days since phone changed",
+      "fields": [
+       "days_since_phone_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1251
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1169
+     }
+    ]
+   },
+   "raw": -3.584757846196321,
+   "contributions": [
+    -0.11164289714807883,
+    -0.11505972228177684,
+    -0.024115619934418644,
+    -0.06667795612358213,
+    -0.022619571956067903,
+    -0.24150790759679833,
+    -0.036879330126893074,
+    0.002804746527518871,
+    -0.028792295154253196,
+    0.08680594862443335,
+    0.0035852955718283196,
+    -0.0036433291722807537,
+    -0.030945136752027785,
+    -0.1540678801121657,
+    -0.07019080665702725,
+    0.017011670461415794,
+    0.03978183262739462,
+    0.06255371871049087,
+    3.6688653378792144e-06,
+    0.06118639576482149,
+    0.055015986995544254,
+    0.0005604043755853747,
+    -0.007583836457064233,
+    0.0006067277964331877,
+    0.0008043680120181016,
+    0.04975811490213537,
+    -0.001297711999222453,
+    -0.11685016643490641,
+    -0.023765531880074752,
+    -0.1250914285807437,
+    -0.05403349640934987,
+    0.023241317536032383,
+    0.015913179670728785,
+    0.03978995112276494,
+    0.053259231487763736,
+    -0.005245594256518517,
+    -0.017882894385898546,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 157500.0,
+    "credit_amount": 1107900.0,
+    "annuity": 35739.0,
+    "goods_price": 900000.0,
+    "age_years": 32.62,
+    "years_employed": 8.77,
+    "income_type": "Commercial associate",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 11.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.072508,
+    "region_rating": 1,
+    "years_since_id_change": 9.31,
+    "years_since_registration_change": 16.26,
+    "days_since_phone_change": 1655.0,
+    "ext_source_1": 0.395676,
+    "ext_source_2": 0.601073,
+    "ext_source_3": 0.169429,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.077188,
+    "score": 559,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.4637
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.227
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1435
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1417
+     }
+    ]
+   },
+   "raw": -2.481177882343309,
+   "contributions": [
+    -0.019092299641828958,
+    0.035567768927831846,
+    0.12048055383823682,
+    0.22704713504175036,
+    0.00052407426262978,
+    0.46369651488521996,
+    -0.00813528440538031,
+    0.020305031706072726,
+    0.10044720665759604,
+    -0.08436919807398784,
+    0.0067574615582897445,
+    0.014803466893215829,
+    0.02081294856752364,
+    -0.024932410027559374,
+    0.10714954671279438,
+    -0.006860792711773903,
+    -0.04130598168392311,
+    -0.027710987066996387,
+    5.909034473111349e-06,
+    -0.03522121410485706,
+    -0.08070989193310751,
+    -0.0025099911461465,
+    0.005791486308529055,
+    0.0028708395915226217,
+    0.0013007371896024272,
+    -0.06394912908367914,
+    -0.14352551325518367,
+    -0.007129099010959786,
+    -0.01698298617656175,
+    0.03991028652809265,
+    -0.04509524475867698,
+    0.016649515355928544,
+    -0.02107773752541932,
+    -0.14172350950693355,
+    -0.026791714937898208,
+    -0.006350156131720971,
+    -0.022277932390604337,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 36000.0,
+    "credit_amount": 463500.0,
+    "annuity": 33093.0,
+    "goods_price": 463500.0,
+    "age_years": 61.53,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Incomplete higher",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.04622,
+    "region_rating": 1,
+    "years_since_id_change": 8.32,
+    "years_since_registration_change": 4.36,
+    "days_since_phone_change": 608.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.689012,
+    "ext_source_3": null,
+    "bureau_enquiries_last_year": null
+   },
+   "response": {
+    "probability_of_default": 0.042513,
+    "score": 577,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3455
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2941
+     },
+     {
+      "feature": "bureau_enquiries_last_year",
+      "label": "credit-bureau enquiries last year",
+      "fields": [
+       "bureau_enquiries_last_year"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2146
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1954
+     }
+    ]
+   },
+   "raw": -3.1144959632412235,
+   "contributions": [
+    0.032098504941883294,
+    -0.01142938963915766,
+    0.04697325607238119,
+    -0.2940764504977731,
+    0.0036109726484028523,
+    -0.345527633568723,
+    0.11066749286828757,
+    -0.03244449783054832,
+    0.052708647368168965,
+    -0.09102115569757781,
+    0.08338795252661749,
+    0.08102699465702198,
+    0.16511523263301145,
+    -0.1953608414069459,
+    -0.05399666245448611,
+    0.05906287932419764,
+    0.0357544714975502,
+    -0.02842415829039616,
+    -6.304136377904748e-05,
+    -0.005190972503095075,
+    0.05482565055952645,
+    0.0007157273228642575,
+    0.0032550293012742616,
+    -0.008459395220758923,
+    0.0004965884753781927,
+    -0.030911948246658452,
+    -0.10827182878856458,
+    0.006414153494246986,
+    0.025486138336644575,
+    0.034834167605006204,
+    0.21463081523717642,
+    0.01805333701866139,
+    0.000805332697584203,
+    0.002410113221474295,
+    -0.04647482174588347,
+    -0.005570360374052669,
+    -0.050058971590768865,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 225000.0,
+    "credit_amount": 539100.0,
+    "annuity": 27522.0,
+    "goods_price": 450000.0,
+    "age_years": 30.74,
+    "years_employed": 2.57,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Accountants",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 1.0,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.031329,
+    "region_rating": 2,
+    "years_since_id_change": 4.91,
+    "years_since_registration_change": 14.62,
+    "days_since_phone_change": 1066.0,
+    "ext_source_1": 0.425378,
+    "ext_source_2": 0.650089,
+    "ext_source_3": 0.339288,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.071395,
+    "score": 561,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2069
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1895
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1644
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1567
+     }
+    ]
+   },
+   "raw": -2.5654617069919206,
+   "contributions": [
+    -0.10469285569608765,
+    0.035114116326504824,
+    0.049557249497895944,
+    0.20689639873727772,
+    -0.03386768783434142,
+    0.06491232726198487,
+    -0.023822817692729252,
+    0.005492899606823874,
+    0.05058978049398031,
+    0.1443791013904684,
+    0.012753483079662821,
+    0.010233704814631553,
+    -0.03363107431021789,
+    0.09902270455223254,
+    0.1331940734081199,
+    -0.003509397892385201,
+    -0.010618158133932428,
+    0.057491333063989965,
+    1.2606732180688962e-05,
+    0.043991206335786855,
+    -0.1643544789941025,
+    -0.001890969244442007,
+    0.0025068075717958847,
+    -0.00014756533045564066,
+    -0.0011755676538823066,
+    0.06142504608200882,
+    0.0009040202392932809,
+    0.01716662803050998,
+    -0.003596456030244949,
+    0.03585573017822856,
+    -0.03694840717990483,
+    0.02083746084344168,
+    0.014679942007771419,
+    -0.18950638339187825,
+    -0.023642971318508607,
+    -0.004849111320893637,
+    -0.15667713339308448,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 81000.0,
+    "credit_amount": 225000.0,
+    "annuity": 17905.5,
+    "goods_price": 225000.0,
+    "age_years": 48.87,
+    "years_employed": 1.45,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Civil marriage",
+    "housing_type": "House / apartment",
+    "occupation": "Medicine staff",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 18.0,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.018209,
+    "region_rating": 3,
+    "years_since_id_change": 3.75,
+    "years_since_registration_change": 14.85,
+    "days_since_phone_change": 0.0,
+    "ext_source_1": 0.547719,
+    "ext_source_2": 0.24535,
+    "ext_source_3": 0.71657,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.100284,
+    "score": 550,
+    "decision": "refer",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.446
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1908
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1621
+     },
+     {
+      "feature": "years_employed",
+      "label": "years employed",
+      "fields": [
+       "years_employed"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1328
+     }
+    ]
+   },
+   "raw": -2.1940692056489124,
+   "contributions": [
+    -0.09903473805422841,
+    0.018799940783768284,
+    -0.0757866939954327,
+    0.19076544003644968,
+    -0.004961545112574779,
+    -0.16206878242868605,
+    -0.017073193052659204,
+    -0.004970861636596464,
+    -0.026452202052702305,
+    0.05606443819183971,
+    -0.019522646155793567,
+    0.00969143993293119,
+    0.035472525863949576,
+    0.44598890687002224,
+    -0.09963316427444616,
+    -0.01182284382666969,
+    0.05263400832584441,
+    0.13276085619407518,
+    1.197079990709005e-05,
+    0.05750316630475303,
+    -0.030247807514411532,
+    -0.0003596480644264343,
+    0.003671444563810007,
+    0.0010983534085100702,
+    0.005258986272945708,
+    0.002908139475276358,
+    0.09977418387767358,
+    0.059273846005306365,
+    0.002025165519953297,
+    0.008224648407713772,
+    -0.04373490690052624,
+    0.012431148447669273,
+    -0.019081732573747155,
+    0.05330345624371354,
+    0.08851812086353116,
+    -0.004120916915161247,
+    -0.07183041765107274,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 157500.0,
+    "credit_amount": 422802.0,
+    "annuity": 30897.0,
+    "goods_price": 373500.0,
+    "age_years": 45.59,
+    "years_employed": 4.45,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Separated",
+    "housing_type": "House / apartment",
+    "occupation": "Medicine staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 2,
+    "region_population_relative": 0.030755,
+    "region_rating": 2,
+    "years_since_id_change": 0.54,
+    "years_since_registration_change": 22.14,
+    "days_since_phone_change": 906.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.585609,
+    "ext_source_3": 0.607557,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.07915,
+    "score": 558,
+    "decision": "approve",
+    "risk_band": "C",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2352
+     },
+     {
+      "feature": "years_since_id_change",
+      "label": "years since ID reissued",
+      "fields": [
+       "years_since_id_change"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1728
+     },
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1622
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.152
+     }
+    ]
+   },
+   "raw": -2.453953964736167,
+   "contributions": [
+    0.06842150000280169,
+    0.05327850225267592,
+    -0.07002436952247987,
+    -0.15200369215215512,
+    -0.008922579410021118,
+    -0.2352194812371562,
+    0.006445397774068422,
+    0.01117813212987069,
+    0.08989289997102971,
+    0.13582152624172625,
+    -0.00857427420337079,
+    0.004763324379734624,
+    0.004996084658062528,
+    0.16222489741232024,
+    -0.04880696104750957,
+    -0.0023969122158261054,
+    -0.06421222524101777,
+    0.04971326242838896,
+    -1.3895974248239076e-05,
+    0.026390004318774057,
+    0.06633754454679519,
+    0.0016242272220759009,
+    0.002235104798485341,
+    -0.0007466744694417739,
+    0.00031518497953172573,
+    0.06552280067784515,
+    0.0035758857798464144,
+    0.17276880572678693,
+    -0.017185667518403964,
+    0.02646690590909715,
+    -0.0024357611021806574,
+    0.022774808309623678,
+    0.01384372943557293,
+    0.07522526008089904,
+    0.05614401440473422,
+    -0.0057348468409331955,
+    -0.11808913541274915,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 112500.0,
+    "credit_amount": 450000.0,
+    "annuity": 47385.0,
+    "goods_price": 450000.0,
+    "age_years": 34.99,
+    "years_employed": 2.47,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.010147,
+    "region_rating": 2,
+    "years_since_id_change": 5.56,
+    "years_since_registration_change": 5.55,
+    "days_since_phone_change": 697.0,
+    "ext_source_1": 0.210999,
+    "ext_source_2": 0.473632,
+    "ext_source_3": 0.626304,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.080512,
+    "score": 557,
+    "decision": "approve",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.5585
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1943
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1521
+     },
+     {
+      "feature": "goods_price",
+      "label": "goods price",
+      "fields": [
+       "goods_price"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1421
+     }
+    ]
+   },
+   "raw": -2.4354071819010445,
+   "contributions": [
+    0.09032177915140524,
+    0.02615883772953038,
+    -0.05882811720789563,
+    0.19434571155498792,
+    -0.01702835276037396,
+    -0.03131189168298002,
+    -0.0266665741926496,
+    0.003160202859186317,
+    0.10962521541086807,
+    0.14205616405095425,
+    -0.0031168411557642092,
+    0.02263519727256432,
+    0.08868929534142524,
+    -0.5584845004214324,
+    -0.10786253174128464,
+    0.006743457829627159,
+    0.061280634141585535,
+    0.09166447021316627,
+    9.552773086441727e-06,
+    0.05508281737441574,
+    0.07251263460923038,
+    0.0034194020037675746,
+    0.001514684159817505,
+    0.0032794612861761024,
+    -0.004125585047783485,
+    -0.04406701410333695,
+    -0.001189190484486845,
+    0.0079526184446797,
+    0.0019155367719230413,
+    0.05722486648929376,
+    -0.001244588089497675,
+    0.017359720278108885,
+    0.034274837360293166,
+    0.05417569013157061,
+    -0.03653513789726641,
+    -0.002951109802980672,
+    0.1521487572784495,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 450000.0,
+    "annuity": 35554.5,
+    "goods_price": 450000.0,
+    "age_years": 31.18,
+    "years_employed": 0.78,
+    "income_type": "Working",
+    "education": "Incomplete higher",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 1,
+    "family_members": 3,
+    "region_population_relative": 0.008866,
+    "region_rating": 2,
+    "years_since_id_change": 11.06,
+    "years_since_registration_change": 15.49,
+    "days_since_phone_change": 364.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.346976,
+    "ext_source_3": 0.753067,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.205821,
+    "score": 526,
+    "decision": "decline",
+    "risk_band": "F",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.6992
+     },
+     {
+      "feature": "years_employed",
+      "label": "years employed",
+      "fields": [
+       "years_employed"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1614
+     },
+     {
+      "feature": "goods_price",
+      "label": "goods price",
+      "fields": [
+       "goods_price"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1602
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.149
+     }
+    ]
+   },
+   "raw": -1.3503048050535593,
+   "contributions": [
+    0.1456370962191907,
+    0.021149354172877787,
+    0.06195935677012568,
+    0.07523649409538531,
+    -0.05843922044748246,
+    -0.14899836415666845,
+    0.003837775103361028,
+    0.014766315042344363,
+    0.13629247957291682,
+    0.1602003543492271,
+    0.0021933367165736864,
+    0.017627818674125727,
+    0.06750530899042051,
+    0.6992258090924526,
+    -0.12291099751532455,
+    -0.015544436394437354,
+    0.09016454380181643,
+    0.16139646663555937,
+    -1.0075674785506108e-05,
+    0.0689334484108417,
+    0.06997134447178055,
+    0.002863840448886073,
+    -0.003395357613643905,
+    0.003596188401021223,
+    0.0006450705445515305,
+    -0.006919069164258848,
+    0.0156542844351108,
+    0.045010215967635096,
+    0.020681475187364688,
+    0.01571460045273052,
+    -0.004680465962278446,
+    0.02509411118199867,
+    0.02502993644784503,
+    -0.00702233636271713,
+    -0.02131057683198452,
+    -0.004645703273042023,
+    -0.06726793501365955,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 306000.0,
+    "credit_amount": 746280.0,
+    "annuity": 47691.0,
+    "goods_price": 675000.0,
+    "age_years": 60.39,
+    "years_employed": null,
+    "income_type": "Pensioner",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": null,
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.032561,
+    "region_rating": 1,
+    "years_since_id_change": 12.77,
+    "years_since_registration_change": 33.72,
+    "days_since_phone_change": 2214.0,
+    "ext_source_1": 0.668484,
+    "ext_source_2": 0.680288,
+    "ext_source_3": 0.706205,
+    "bureau_enquiries_last_year": 3.0
+   },
+   "response": {
+    "probability_of_default": 0.017107,
+    "score": 604,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4122
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4059
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1596
+     },
+     {
+      "feature": "ext_source_3",
+      "label": "external score 3",
+      "fields": [
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1231
+     }
+    ]
+   },
+   "raw": -4.050994920599149,
+   "contributions": [
+    -0.018987551172650045,
+    0.005525634622181386,
+    -0.12305713475621656,
+    -0.4121542367050283,
+    -0.030588747704039073,
+    -0.4058578418601657,
+    -0.029492975294709872,
+    0.015107606351807983,
+    0.06904119169032112,
+    0.03704961014493815,
+    0.005010712969973352,
+    0.0012820565902520226,
+    -0.012610128735220086,
+    -0.1110494010330914,
+    -0.041184335210432826,
+    0.014985686061641298,
+    0.03646397924210509,
+    -0.004325701779236494,
+    -0.00011652866215050509,
+    0.0064516561943317305,
+    0.038453093872286306,
+    -0.0006793965444662647,
+    0.003031018006026143,
+    0.000364350125942747,
+    0.001699988724363873,
+    0.008323611433799389,
+    -0.15960660568901985,
+    -0.11219652900066011,
+    0.002841916640417584,
+    -0.03664699960880587,
+    0.0018736017124491439,
+    0.019861824453294062,
+    0.010871460432879884,
+    0.04276713918789993,
+    -0.02596882297469158,
+    -0.003364712553856084,
+    -0.0045661179421878,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 250456.5,
+    "credit_amount": 1483650.0,
+    "annuity": 62860.5,
+    "goods_price": 1350000.0,
+    "age_years": 25.84,
+    "years_employed": 3.32,
+    "income_type": "Commercial associate",
+    "education": "Higher education",
+    "family_status": "Single / not married",
+    "housing_type": "With parents",
+    "occupation": "Core staff",
+    "owns_car": false,
+    "owns_realty": true,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.032561,
+    "region_rating": 1,
+    "years_since_id_change": 5.78,
+    "years_since_registration_change": 3.97,
+    "days_since_phone_change": 1.0,
+    "ext_source_1": 0.381321,
+    "ext_source_2": 0.255009,
+    "ext_source_3": 0.48305,
+    "bureau_enquiries_last_year": 1.0
+   },
+   "response": {
+    "probability_of_default": 0.032737,
+    "score": 585,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "age_years",
+      "label": "age",
+      "fields": [
+       "age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3429
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2583
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1891
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.184
+     }
+    ]
+   },
+   "raw": -3.385948904438565,
+   "contributions": [
+    -0.06340411164034968,
+    0.020058179993840904,
+    -0.043895106099532066,
+    0.18400130583415342,
+    -0.032295363525028306,
+    0.2583442100780424,
+    -0.012312141793467221,
+    0.02694360915329569,
+    0.030739876654620094,
+    -0.13999367611638924,
+    -0.0056021276171672706,
+    0.004112380905425085,
+    0.03791738980086598,
+    -0.08085110550100008,
+    -0.058314610931532895,
+    0.02654558780347511,
+    -0.3429231908965035,
+    0.02251851878908509,
+    -3.0288323696983983e-06,
+    -0.008866417194436578,
+    0.049925492048269515,
+    0.0022405826896787035,
+    0.0020644071350597775,
+    0.0002239489894269007,
+    0.0031774194402183487,
+    0.008308963561993806,
+    -0.13676898517579597,
+    -0.0004917748951508799,
+    -0.01943187825329432,
+    -0.019841914606149882,
+    -0.03215169299591227,
+    0.014567577580580339,
+    0.0037295487015796196,
+    -0.18906426012112948,
+    0.0644707507580186,
+    0.01186886823558079,
+    -0.13194884456714853,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 135000.0,
+    "credit_amount": 199152.0,
+    "annuity": 10296.0,
+    "goods_price": 135000.0,
+    "age_years": 31.75,
+    "years_employed": 12.83,
+    "income_type": "Working",
+    "education": "Secondary / secondary special",
+    "family_status": "Single / not married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": true,
+    "owns_realty": true,
+    "car_age_years": 2.0,
+    "children": 0,
+    "family_members": 1,
+    "region_population_relative": 0.006671,
+    "region_rating": 2,
+    "years_since_id_change": 4.06,
+    "years_since_registration_change": 27.21,
+    "days_since_phone_change": 229.0,
+    "ext_source_1": null,
+    "ext_source_2": 0.518663,
+    "ext_source_3": 0.192942,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.139282,
+    "score": 540,
+    "decision": "refer",
+    "risk_band": "E",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.6032
+     },
+     {
+      "feature": "goods_to_credit",
+      "label": "goods price vs loan amount",
+      "fields": [
+       "goods_price",
+       "credit_amount"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2865
+     },
+     {
+      "feature": "car_age_years",
+      "label": "car age",
+      "fields": [
+       "car_age_years"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2475
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2206
+     }
+    ]
+   },
+   "raw": -1.8212655360677972,
+   "contributions": [
+    0.09700792330500421,
+    0.029139499110815287,
+    0.18519005031743768,
+    0.2206378116417665,
+    -0.04238379904538745,
+    0.6031602755037518,
+    0.007899145119865267,
+    -0.012990761751006127,
+    -0.15267581322138238,
+    0.0502872815440146,
+    0.003871623157313766,
+    -0.013940880800946243,
+    -0.026123581484989326,
+    0.07785645992056403,
+    0.28648610555667564,
+    0.010543118607596864,
+    0.02258417160353397,
+    -0.10700829218908411,
+    -2.058114381582587e-05,
+    -0.18472120954395024,
+    -0.2475325064132463,
+    -0.0036454040710007817,
+    0.0018662236886215968,
+    0.0014372695226154842,
+    0.0008110767741738944,
+    -0.0394288711494838,
+    -0.001437785362970824,
+    0.06597701516321268,
+    -0.03535915174540339,
+    0.006630995980749487,
+    -0.04766638237603151,
+    0.010705862233588095,
+    0.008103348410735053,
+    0.0688859459726765,
+    0.07596420451054474,
+    -0.0014915071025137176,
+    0.0996628755175832,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 180000.0,
+    "credit_amount": 937917.0,
+    "annuity": 62811.0,
+    "goods_price": 819000.0,
+    "age_years": 33.29,
+    "years_employed": 4.53,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Sales staff",
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.020713,
+    "region_rating": 1,
+    "years_since_id_change": 5.27,
+    "years_since_registration_change": 5.27,
+    "days_since_phone_change": 818.0,
+    "ext_source_1": 0.397004,
+    "ext_source_2": 0.234308,
+    "ext_source_3": null,
+    "bureau_enquiries_last_year": null
+   },
+   "response": {
+    "probability_of_default": 0.099221,
+    "score": 551,
+    "decision": "approve",
+    "risk_band": "D",
+    "reasons": [
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.6452
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.2548
+     },
+     {
+      "feature": "education",
+      "label": "education",
+      "fields": [
+       "education"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1755
+     },
+     {
+      "feature": "goods_price",
+      "label": "goods price",
+      "fields": [
+       "goods_price"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1401
+     }
+    ]
+   },
+   "raw": -2.20590744682093,
+   "contributions": [
+    -0.042167746459555164,
+    0.011082244432268837,
+    -0.028585787685661456,
+    0.2547640279953953,
+    -0.0418885464279696,
+    0.6451690569935746,
+    0.0018159784004399626,
+    0.026893801872973844,
+    0.02609379184024477,
+    -0.140101541914205,
+    0.021590612488339527,
+    -0.011970839204127424,
+    0.046843189166332455,
+    -0.03297271636493398,
+    -0.011667479357731348,
+    0.003644719262701764,
+    0.021998671706519875,
+    0.00715050807007336,
+    2.60562513806214e-05,
+    -0.011693182761595523,
+    0.048417142782398705,
+    0.0015979983516576498,
+    -0.003062268920372513,
+    0.0015226842656614345,
+    -0.0003611857404197322,
+    0.005431854253626357,
+    -0.11886971924100126,
+    0.002807289112359829,
+    -0.015797592115264603,
+    0.040560953017703426,
+    0.12512304185967815,
+    0.018957245046448933,
+    0.02845102693201538,
+    -0.1755142539272745,
+    -0.04926280016765105,
+    -0.006574221010845869,
+    -0.015812167794700484,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 247500.0,
+    "credit_amount": 260640.0,
+    "annuity": 19485.0,
+    "goods_price": 225000.0,
+    "age_years": 45.95,
+    "years_employed": 1.44,
+    "income_type": "Working",
+    "education": "Higher education",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Accountants",
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.02461,
+    "region_rating": 2,
+    "years_since_id_change": 0.88,
+    "years_since_registration_change": 17.6,
+    "days_since_phone_change": 720.0,
+    "ext_source_1": 0.740798,
+    "ext_source_2": 0.686222,
+    "ext_source_3": 0.610991,
+    "bureau_enquiries_last_year": 2.0
+   },
+   "response": {
+    "probability_of_default": 0.021886,
+    "score": 597,
+    "decision": "approve",
+    "risk_band": "A",
+    "reasons": [
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.4049
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.3915
+     },
+     {
+      "feature": "occupation",
+      "label": "occupation",
+      "fields": [
+       "occupation"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.237
+     },
+     {
+      "feature": "ext_source_1",
+      "label": "external score 1",
+      "fields": [
+       "ext_source_1"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.2211
+     }
+    ]
+   },
+   "raw": -3.7997799746007423,
+   "contributions": [
+    -0.22113373475391257,
+    0.003249094893608456,
+    -0.07196950629712127,
+    -0.40485760649817165,
+    -0.03068767031061484,
+    -0.391547988810617,
+    -0.054478596899803305,
+    -0.029978335653540748,
+    -0.034064249829536423,
+    0.027651267964461403,
+    0.011413322649325017,
+    -0.025521451828402555,
+    -0.0286792032260542,
+    0.18373090154913202,
+    0.06956982390053772,
+    0.010107674306886883,
+    -0.012117134607533256,
+    0.09257770774802378,
+    -1.1673639342794088e-05,
+    0.06824181431649558,
+    0.05424720662765238,
+    0.0004770195413718476,
+    -0.0015475585340758,
+    0.0005756182375751398,
+    0.0027924133148422895,
+    0.03880625824181228,
+    -0.004843074279632054,
+    0.15929529178902213,
+    0.005202306344070161,
+    0.03191944468508356,
+    0.0025415230730290533,
+    0.016924468506476168,
+    0.002002312651579019,
+    -0.1511637109526268,
+    -0.03839445669900416,
+    -0.003563757349200467,
+    -0.23699844294312344,
+    -2.8395472918294176
+   ]
+  },
+  {
+   "request": {
+    "contract_type": "Cash loans",
+    "income_total": 103500.0,
+    "credit_amount": 495000.0,
+    "annuity": 50850.0,
+    "goods_price": 495000.0,
+    "age_years": 53.01,
+    "years_employed": 4.1,
+    "income_type": "Commercial associate",
+    "education": "Secondary / secondary special",
+    "family_status": "Married",
+    "housing_type": "House / apartment",
+    "occupation": "Laborers",
+    "owns_car": false,
+    "owns_realty": false,
+    "car_age_years": null,
+    "children": 0,
+    "family_members": 2,
+    "region_population_relative": 0.003069,
+    "region_rating": 3,
+    "years_since_id_change": 7.85,
+    "years_since_registration_change": 6.98,
+    "days_since_phone_change": 0.0,
+    "ext_source_1": 0.551666,
+    "ext_source_2": 0.577569,
+    "ext_source_3": 0.45969,
+    "bureau_enquiries_last_year": 0.0
+   },
+   "response": {
+    "probability_of_default": 0.034758,
+    "score": 583,
+    "decision": "approve",
+    "risk_band": "B",
+    "reasons": [
+     {
+      "feature": "credit_term",
+      "label": "loan term (amount / repayment)",
+      "fields": [
+       "credit_amount",
+       "annuity"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.5578
+     },
+     {
+      "feature": "ext_weighted",
+      "label": "weighted external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "lowers risk",
+      "log_odds": -0.1749
+     },
+     {
+      "feature": "ext_mean",
+      "label": "average external score",
+      "fields": [
+       "ext_source_1",
+       "ext_source_2",
+       "ext_source_3"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1234
+     },
+     {
+      "feature": "region_rating",
+      "label": "region rating",
+      "fields": [
+       "region_rating"
+      ],
+      "effect": "raises risk",
+      "log_odds": 0.1194
+     }
+    ]
+   },
+   "raw": -3.323954372227558,
+   "contributions": [
+    -0.06369122267413303,
+    0.022746269983797692,
+    -0.015762448732136655,
+    0.12337236825158289,
+    -0.012672586826700654,
+    -0.1749459677946218,
+    -0.031655484646115534,
+    -0.017175893062125407,
+    0.10254823334888692,
+    -0.05042021196828555,
+    -0.016475311922534524,
+    0.0012573185181036159,
+    0.057292831729180385,
+    -0.5577502068028919,
+    -0.11686605247380297,
+    -0.008691912187381363,
+    0.0033271520188416018,
+    0.03686169248195857,
+    1.9102662282142884e-06,
+    0.042332207234047556,
+    0.054056908672900396,
+    -0.00025374194133812456,
+    -0.004389459391314998,
+    0.0007125966402420209,
+    -0.0028494984686926,
+    -0.010857771185726693,
+    0.11939933005329292,
+    -0.0021366565392215513,
+    0.011682132849868878,
+    0.004388572495874787,
+    -0.0550823956378064,
+    0.014102044152228422,
+    -0.025608584974262955,
+    0.05220042624828778,
+    -0.040249865189489,
+    -0.005120044832247935,
+    0.08196624190736944,
+    -2.8395472918294176
+   ]
+  }
+ ]
+}

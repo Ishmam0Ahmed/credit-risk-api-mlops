@@ -1,5 +1,5 @@
 # Kaggle data must never be committed (competition rules)
-data/
+/data/
 *.parquet
 credit_risk_api_data*.zip
 # MLflow tracking (local)
